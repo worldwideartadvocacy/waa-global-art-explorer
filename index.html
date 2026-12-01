@@ -52,34 +52,143 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;pa
 background:linear-gradient(145deg,#0b2529,#07191d);
 border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
 }
-.globe-card{min-height:440px;position:relative;overflow:hidden}
-.globe-head{position:absolute;z-index:2;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
-.globe-head span{font-size:10px;color:var(--mint);letter-spacing:1.4px}
-.globe-stage{height:440px;position:relative}
-.globe-stage #globe{position:absolute;inset:0}
-.globe-fallback{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:50px 25px;text-align:center;color:var(--muted)}
+/* WAA Cosmic Obsidian & Deep Teal Earth Stage */
+.globe-card{
+min-height:468px;
+position:relative;
+overflow:hidden;
+background:
+  radial-gradient(circle at 50% 48%, rgba(14, 72, 96, 0.34) 0%, rgba(5, 22, 31, 0.88) 58%, #020b12 100%),
+  #020b12;
+}
+.globe-head{position:absolute;z-index:4;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.globe-head span{font-size:10px;color:var(--mint);letter-spacing:1.4px;background:#04151cd9;backdrop-filter:blur(8px);padding:5px 10px;border-radius:20px;border:1px solid #285457}
+.globe-stage{height:468px;position:relative}
+.globe-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.globe-stage canvas:active{cursor:grabbing}
+
+/* Stacked Selected Country & State Name Tags HUD (Bottom-Left of Globe) */
+.globe-selection-hud{
+position:absolute;
+left:16px;
+bottom:36px;
+z-index:5;
+display:none;
+flex-direction:column;
+align-items:flex-start;
+gap:6px;
+pointer-events:auto;
+max-width:calc(100% - 92px);
+}
+.globe-selection-hud.show{display:flex}
+.globe-tag-country{
+display:inline-flex;
+align-items:center;
+gap:8px;
+background:rgba(4, 21, 28, 0.88);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+color:#ffe5a8;
+border:1.5px solid #d7b978;
+border-radius:999px;
+padding:6px 12px 6px 14px;
+font-size:12px;
+font-weight:800;
+letter-spacing:.7px;
+text-transform:uppercase;
+box-shadow:0 8px 24px rgba(0,0,0,0.65),0 0 16px rgba(215,185,120,0.22);
+}
+.globe-tag-state-row{
+display:none;
+align-items:center;
+gap:7px;
+margin-left:14px;
+position:relative;
+}
+.globe-tag-state-row.show{display:inline-flex}
+.globe-tag-connector{
+width:12px;
+height:14px;
+border-left:1.5px solid rgba(94, 234, 212, 0.55);
+border-bottom:1.5px solid rgba(94, 234, 212, 0.55);
+border-bottom-left-radius:5px;
+margin-top:-8px;
+flex-shrink:0;
+}
+.globe-tag-state{
+display:inline-flex;
+align-items:center;
+gap:7px;
+background:rgba(8, 38, 46, 0.9);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+color:#99f6e4;
+border:1.5px solid #2dd4bf;
+border-radius:999px;
+padding:5px 11px 5px 12px;
+font-size:11px;
+font-weight:700;
+letter-spacing:.45px;
+box-shadow:0 6px 18px rgba(0,0,0,0.58),0 0 14px rgba(45,212,191,0.22);
+}
+.globe-tag-clear{
+background:rgba(255,255,255,0.08);
+border:0;
+color:inherit;
+width:18px;
+height:18px;
+border-radius:50%;
+font-size:12px;
+line-height:1;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:0;
+opacity:.82;
+transition:.15s;
+}
+.globe-tag-clear:hover{
+opacity:1;
+background:rgba(255,255,255,0.2);
+}
+
+.globe-controls{position:absolute;right:14px;bottom:34px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.globe-ctrl-btn{width:34px;height:34px;border-radius:9px;background:#04161de6;backdrop-filter:blur(8px);border:1px solid #2a5b63;color:var(--ink);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0008;transition:.15s}
+.globe-ctrl-btn:hover{background:#124b56;border-color:#5eead4}
+.globe-ctrl-btn.active{background:#0f3e47;border-color:#2dd4bf;color:#5eead4}
+
+/* Sleek Floating Glassmorphic Hover Tooltip */
+.globe-tooltip{
+position:fixed;
+pointer-events:none;
+background:rgba(3, 18, 25, 0.92);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border:1px solid rgba(94, 234, 212, 0.55);
+color:#f0fdfa;
+padding:7px 12px;
+border-radius:10px;
+font-size:12px;
+font-weight:700;
+letter-spacing:.25px;
+opacity:0;
+transform:translate(14px,14px);
+transition:opacity .08s ease;
+z-index:30;
+white-space:nowrap;
+box-shadow:0 10px 26px rgba(0,0,0,0.65),0 0 14px rgba(45,212,191,0.18);
+display:flex;
+flex-direction:column;
+gap:2px;
+}
+.globe-tooltip .tt-country{color:#ffe5a8;font-size:11.5px;font-weight:800;letter-spacing:.4px}
+.globe-tooltip .tt-state{color:#5eead4;font-size:11px;font-weight:600}
+
+.globe-fallback{position:absolute;inset:0;z-index:2;background:#04141b;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:50px 25px;text-align:center;color:var(--muted)}
 .globe-fallback strong{font:30px Georgia,serif;color:var(--ink)}
 .globe-fallback p{max-width:400px;font-size:13px;line-height:1.6}
-.globe-fallback .earth{font-size:100px;filter:drop-shadow(0 0 30px #43aaa080)}
-.globe-tip{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#9ab6b1;font-size:10px;pointer-events:none}
-
-/* High-contrast selected country label */
-.globe-country-label{
-display:inline-block;
-background:#061519;
-color:#ffffff;
-border:2px solid #f0c978;
-border-radius:9px;
-padding:8px 12px;
-font-family:Arial,sans-serif;
-font-size:13px;
-font-weight:800;
-letter-spacing:.6px;
-white-space:nowrap;
-box-shadow:0 4px 18px #000d,0 0 15px #d7b97855;
-text-shadow:none;
-pointer-events:none;
-}
+.globe-fallback .earth{font-size:86px;filter:drop-shadow(0 0 24px #43aaa080)}
+.globe-tip{position:absolute;z-index:4;bottom:11px;left:14px;right:14px;text-align:center;color:#9ccbc4;font-size:10px;pointer-events:none;text-shadow:0 1px 4px #000}
 
 .side-card{padding:20px;display:flex;flex-direction:column;gap:13px}
 .side-card h3{font:26px Georgia,serif;margin:0}
@@ -89,6 +198,51 @@ pointer-events:none;
 .region-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 .region-btn{background:#10373b;border:1px solid #376766;color:#e5f0ed;border-radius:10px;padding:10px 8px;font-size:11px}
 .region-btn.active,.region-btn:hover,.chip:hover{background:#1d7979;border-color:#79b7ae}
+
+/* Expandable state dropdown accordion */
+.state-drawer{
+border:1px solid #316466;
+border-radius:11px;
+background:#0b262b;
+overflow:hidden;
+display:none;
+}
+.state-drawer.show{display:block}
+.state-drawer-toggle{
+width:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:11px 12px;
+background:#10373b;
+border:0;
+color:#e7f3f0;
+font-size:11px;
+font-weight:700;
+letter-spacing:.8px;
+text-transform:uppercase;
+text-align:left;
+}
+.state-drawer-toggle:hover{background:#164a4f}
+.state-drawer-toggle .chevron{
+color:#48d1b5;
+font-size:12px;
+transition:transform .2s ease;
+}
+.state-drawer.open .state-drawer-toggle .chevron{transform:rotate(180deg)}
+.state-drawer-body{
+display:none;
+padding:11px 12px;
+border-top:1px solid #285457;
+}
+.state-drawer.open .state-drawer-body{display:block}
+.state-drawer-hint{
+font-size:10.5px;
+color:var(--muted);
+margin:0 0 8px;
+line-height:1.45;
+}
 
 .country-info{
 border-top:1px solid var(--line);
@@ -127,6 +281,7 @@ margin-bottom:5px
 }
 .country-region-line span{color:var(--muted)}
 .country-region-line strong{color:#f0d28e;text-align:right}
+.country-region-line.state-line strong{color:#7ef5e1}
 .profile-block{
 padding:13px 0;
 border-bottom:1px solid #285457
@@ -209,8 +364,7 @@ margin:15px 0 10px
 }
 .filters input,.filters select{
 width:100%;padding:11px 12px;border-radius:10px;
-border:1px solid var(--line);background:#0a2226;color:var(--ink);
-outline:none;font-size:12px
+border:1px solid var(--line);background:#0a2226;color:var(--ink);outline:none;font-size:12px
 }
 .filters input:focus,.filters select:focus{border-color:var(--mint)}
 
@@ -532,7 +686,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:850px){
 .globe-layout{grid-template-columns:1fr}
 .side-card{display:grid;grid-template-columns:1fr 1fr}
-.side-card h3,.side-card>p,.country-info{grid-column:1/-1}
+.side-card h3,.side-card>p,.country-info,.state-drawer{grid-column:1/-1}
 .category-grid{grid-template-columns:repeat(2,1fr)}
 .results{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -551,7 +705,7 @@ header{padding:17px 0}
 .searchbox .primary{width:100%}
 .section{padding:23px 0}
 .section-head h2{font-size:26px}
-.globe-card,.globe-stage{min-height:330px;height:350px}
+.globe-card,.globe-stage{min-height:350px;height:370px}
 .side-card{display:flex}
 .category-grid{gap:7px}
 .category{padding:13px 10px;min-height:105px}
@@ -564,7 +718,8 @@ header{padding:17px 0}
 .header-right .navlink{font-size:10px;padding:9px 10px}
 .resource-links{grid-template-columns:1fr}
 .resource-group{padding:15px}
-.globe-country-label{font-size:11px;padding:6px 9px}
+.globe-tag-country{font-size:10.5px;padding:5px 10px}
+.globe-tag-state{font-size:10px;padding:4px 9px}
 }
 </style>
 </head>
@@ -607,7 +762,7 @@ header{padding:17px 0}
 <h2>Navigate the world</h2>
 <p>Choose a continent, search for a country or select a country on the globe.</p>
 </div>
-<span class="pill">WORLD → REGION → COUNTRY</span>
+<span class="pill">WORLD → REGION → COUNTRY → STATE</span>
 </div>
 
 <div class="globe-layout">
@@ -616,15 +771,37 @@ header{padding:17px 0}
 <span>INTERACTIVE WORLD GLOBE</span>
 <span>ROTATE · ZOOM · SELECT</span>
 </div>
-<div class="globe-stage">
-<div id="globe"></div>
+<div class="globe-stage" id="globeStage">
+<canvas id="globeCanvas"></canvas>
+
+<!-- Stacked Country & State Name Tags HUD -->
+<div class="globe-selection-hud" id="globeSelectionHud" aria-live="polite">
+  <div class="globe-tag-country">
+    <span id="hudCountryName"></span>
+    <button type="button" class="globe-tag-clear" id="hudClearCountry" title="Clear country selection" aria-label="Clear country selection">&times;</button>
+  </div>
+  <div class="globe-tag-state-row" id="hudStateRow">
+    <span class="globe-tag-connector" aria-hidden="true"></span>
+    <div class="globe-tag-state">
+      <span id="hudStateName"></span>
+      <button type="button" class="globe-tag-clear" id="hudClearState" title="Clear state selection" aria-label="Clear state selection">&times;</button>
+    </div>
+  </div>
+</div>
+
+<div class="globe-controls" aria-label="Globe zoom and rotation controls">
+<button type="button" class="globe-ctrl-btn" id="globeZoomIn" title="Zoom In" aria-label="Zoom in">+</button>
+<button type="button" class="globe-ctrl-btn" id="globeZoomOut" title="Zoom Out" aria-label="Zoom out">&minus;</button>
+<button type="button" class="globe-ctrl-btn" id="globeResetView" title="Reset World View" aria-label="Reset world view">&#8962;</button>
+<button type="button" class="globe-ctrl-btn active" id="globeToggleSpin" title="Toggle Auto-Rotation" aria-label="Toggle auto-rotation">&#8635;</button>
+</div>
 <div class="globe-fallback" id="globeFallback">
 <div class="earth">🌍</div>
 <strong>Explore every corner of the world</strong>
-<p>The interactive globe is loading. You can already use the continent and country selectors alongside it.</p>
+<p>Loading WAA Earth globe and state subdivisions…</p>
 </div>
 </div>
-<div class="globe-tip">Drag to rotate · Scroll or pinch to zoom · Select a country</div>
+<div class="globe-tip">Drag to rotate · Scroll, pinch or tap +/− to zoom · Click a country, then a state or province</div>
 </div>
 
 <aside class="side-card">
@@ -639,15 +816,32 @@ header{padding:17px 0}
 </select>
 </div>
 
+<div class="state-drawer" id="stateDrawer">
+<button type="button" class="state-drawer-toggle" id="stateDrawerToggle" aria-expanded="false">
+<span id="stateDrawerTitle">States &amp; Provinces</span>
+<span class="chevron" aria-hidden="true">▾</span>
+</button>
+<div class="state-drawer-body" id="stateDrawerBody">
+<p class="state-drawer-hint" id="stateDrawerHint">Click a state or province on the globe or choose one below to filter resources.</p>
+<select id="stateSelect" class="select" aria-label="Select a state or province">
+<option value="">All states / provinces</option>
+</select>
+</div>
+</div>
+
 <div class="country-info" id="countryInfo">
   <div class="country-profile-top">
-    <div class="fieldlabel">COUNTRY ART & CULTURAL PROFILE</div>
+    <div class="fieldlabel">COUNTRY ART &amp; CULTURAL PROFILE</div>
     <span class="country-selected-badge">SELECTED</span>
   </div>
   <h4 id="countryName">Explore a country</h4>
   <div class="country-region-line">
     <span>Region</span>
     <strong id="countryRegion">Not selected</strong>
+  </div>
+  <div class="country-region-line state-line hide" id="selectedStateLine">
+    <span>Selected State / Province</span>
+    <strong id="selectedStateValue">None</strong>
   </div>
   <div class="profile-block">
     <div class="profile-heading">Notable art forms</div>
@@ -656,7 +850,7 @@ header{padding:17px 0}
     </div>
   </div>
   <div class="profile-block">
-    <div class="profile-heading">Cultural traditions & heritage</div>
+    <div class="profile-heading">Cultural traditions &amp; heritage</div>
     <div id="countryTraditions" class="profile-content">
       Country-specific cultural information will appear here.
     </div>
@@ -712,42 +906,42 @@ header{padding:17px 0}
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8f-asian-art-opportunities-artists-culture-resources/" target="_blank" rel="noopener">Asia <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%87%aa%f0%9f%87%ba-european-art-opportunities-artists-museums-resources/" target="_blank" rel="noopener">Europe <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8e-north-american-art-opportunities-artists-culture-resources/" target="_blank" rel="noopener">North America <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8e-latin-american-caribbean-art-opportunities-worldwide-art-advocacy/" target="_blank" rel="noopener">Latin America & Caribbean <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8a-australian-pacific-art-opportunities-artists-culture-resources/" target="_blank" rel="noopener">Australia & Pacific <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8e-latin-american-caribbean-art-opportunities-worldwide-art-advocacy/" target="_blank" rel="noopener">Latin America &amp; Caribbean <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8a-australian-pacific-art-opportunities-artists-culture-resources/" target="_blank" rel="noopener">Australia &amp; Pacific <span>↗</span></a>
 </div>
 </div>
 
 <div class="resource-group">
-<h3>Opportunities & exhibitions</h3>
+<h3>Opportunities &amp; exhibitions</h3>
 <p>Find platforms for exhibiting, developing your practice and connecting with the art world.</p>
 <div class="resource-links">
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-artist-open-calls-competitions/" target="_blank" rel="noopener">Open Calls & Competitions <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-artist-open-calls-competitions/" target="_blank" rel="noopener">Open Calls &amp; Competitions <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-residencies/" target="_blank" rel="noopener">Global Art Residencies <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/international-art-biennales/" target="_blank" rel="noopener">International Art Biennales <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/gallery-directory-worldwide-global-galleries-for-artists/" target="_blank" rel="noopener">Global Gallery Directory <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/global-art-commissions-public-art-opportunities-worldwide-art-advocacy/" target="_blank" rel="noopener">Art Commissions & Public Art <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/%f0%9f%a4%9d-artist-representatives-art-agents-art-advisors-directory/" target="_blank" rel="noopener">Artist Agents & Advisors <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/global-art-commissions-public-art-opportunities-worldwide-art-advocacy/" target="_blank" rel="noopener">Art Commissions &amp; Public Art <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/%f0%9f%a4%9d-artist-representatives-art-agents-art-advisors-directory/" target="_blank" rel="noopener">Artist Agents &amp; Advisors <span>↗</span></a>
 </div>
 </div>
 
 <div class="resource-group">
-<h3>Artist growth & professional development</h3>
+<h3>Artist growth &amp; professional development</h3>
 <p>Build your creative practice, strengthen your professional identity and understand the art business.</p>
 <div class="resource-links">
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/art-education-creative-learning/" target="_blank" rel="noopener">Art Education & Creative Learning <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/art-education-creative-learning/" target="_blank" rel="noopener">Art Education &amp; Creative Learning <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/artist-growth-resources-build-your-art-career-worldwide-art-advocacy/" target="_blank" rel="noopener">Artist Growth Resources <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/artist-services/artist-branding-service/" target="_blank" rel="noopener">Artist Branding Service <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/art-business-resources-for-artists-worldwide-art-advocacy/" target="_blank" rel="noopener">Art Business Resources <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/art-licensing-copyright-contracts-for-artists-worldwide-art-advocacy/" target="_blank" rel="noopener">Licensing, Copyright & Contracts <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/art-licensing-copyright-contracts-for-artists-worldwide-art-advocacy/" target="_blank" rel="noopener">Licensing, Copyright &amp; Contracts <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/where-to-sell-your-art-online-best-online-art-marketplaces/" target="_blank" rel="noopener">Where to Sell Your Art Online <span>↗</span></a>
 </div>
 </div>
 
 <div class="resource-group">
-<h3>Culture, organisations & connection</h3>
+<h3>Culture, organisations &amp; connection</h3>
 <p>Explore cultural heritage, art networks and ways to connect with Worldwide Art Advocacy.</p>
 <div class="resource-links">
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/cultures/" target="_blank" rel="noopener">Cultures & Heritage <span>↗</span></a>
+<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/cultures/" target="_blank" rel="noopener">Cultures &amp; Heritage <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-organisations/" target="_blank" rel="noopener">Global Art Organisations <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/contact/" target="_blank" rel="noopener">Contact WAA <span>↗</span></a>
 </div>
@@ -822,7 +1016,6 @@ WAA GLOBAL ART EXPLORER · AN INDEPENDENT DISCOVERY PORTAL CONNECTED TO
 <p>Suggest an artist, gallery, museum, cultural tradition, exhibition or opportunity from anywhere in the world. Submissions are held privately for WAA editorial review before appearing in the public Explorer.</p>
 
 <form id="entryForm" novalidate>
-<!-- Anti-spam honeypot field (do not fill) -->
 <div class="hp-trap" aria-hidden="true">
 <label for="websiteConfirm">Leave blank</label>
 <input id="websiteConfirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off">
@@ -904,8 +1097,6 @@ WAA GLOBAL ART EXPLORER · AN INDEPENDENT DISCOVERY PORTAL CONNECTED TO
 <input id="entryTags" name="keywords" maxlength="240" placeholder="Comma-separated keywords, e.g. sculpture, residency, contemporary, textile">
 </div>
 
-<div class="form-section-title">Optional image & rights information</div>
-
 <div class="formfield full">
 <label for="entryImage">Image upload (JPEG, PNG or WebP · max 5 MB)</label>
 <input id="entryImage" name="image_file" type="file" accept="image/jpeg,image/png,image/webp">
@@ -920,7 +1111,7 @@ WAA GLOBAL ART EXPLORER · AN INDEPENDENT DISCOVERY PORTAL CONNECTED TO
 <label for="entryImageRights">Image rights / permission</label>
 <select id="entryImageRights" name="image_rights">
 <option value="">Select rights status (if uploading image)</option>
-<option value="Contributor owns rights & grants WAA review/display permission">Contributor owns rights & grants WAA permission</option>
+<option value="Contributor owns rights &amp; grants WAA review/display permission">Contributor owns rights &amp; grants WAA permission</option>
 <option value="Official press/media kit authorised for public feature">Official press/media kit authorised for feature</option>
 <option value="Open license (CC BY / CC0 / Public Domain) — credit noted">Open license (CC BY / CC0 / Public Domain)</option>
 </select>
@@ -944,6 +1135,7 @@ WAA GLOBAL ART EXPLORER · AN INDEPENDENT DISCOVERY PORTAL CONNECTED TO
 </div>
 </div>
 
+<div class="globe-tooltip" id="globeTooltip"></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 
 <script>
@@ -997,16 +1189,250 @@ const COUNTRY_DATA={
 'Africa':['Algeria','Angola','Benin','Botswana','Burkina Faso','Burundi','Cabo Verde','Cameroon','Central African Republic','Chad','Comoros','Congo','Democratic Republic of the Congo','Djibouti','Egypt','Equatorial Guinea','Eritrea','Eswatini','Ethiopia','Gabon','Gambia','Ghana','Guinea','Guinea-Bissau','Ivory Coast','Kenya','Lesotho','Liberia','Libya','Madagascar','Malawi','Mali','Mauritania','Mauritius','Morocco','Mozambique','Namibia','Niger','Nigeria','Rwanda','Sao Tome and Principe','Senegal','Seychelles','Sierra Leone','Somalia','South Africa','South Sudan','Sudan','Tanzania','Togo','Tunisia','Uganda','Zambia','Zimbabwe'],
 'Europe':['Albania','Andorra','Armenia','Austria','Azerbaijan','Belarus','Belgium','Bosnia and Herzegovina','Bulgaria','Croatia','Cyprus','Czechia','Denmark','Estonia','Finland','France','Georgia','Germany','Greece','Hungary','Iceland','Ireland','Italy','Kazakhstan','Kosovo','Latvia','Liechtenstein','Lithuania','Luxembourg','Malta','Moldova','Monaco','Montenegro','Netherlands','North Macedonia','Norway','Poland','Portugal','Romania','Russia','San Marino','Serbia','Slovakia','Slovenia','Spain','Sweden','Switzerland','Turkey','Ukraine','United Kingdom','Vatican City'],
 'Asia':['Afghanistan','Bahrain','Bangladesh','Bhutan','Brunei','Cambodia','China','Hong Kong','India','Indonesia','Iran','Iraq','Israel','Japan','Jordan','Kuwait','Kyrgyzstan','Laos','Lebanon','Malaysia','Maldives','Mongolia','Myanmar','Nepal','North Korea','Oman','Pakistan','Palestine','Philippines','Qatar','Saudi Arabia','Singapore','South Korea','Sri Lanka','Syria','Taiwan','Tajikistan','Thailand','Timor-Leste','Turkmenistan','United Arab Emirates','Uzbekistan','Vietnam','Yemen'],
-'North America':['Antigua and Barbuda','Bahamas','Barbados','Belize','Canada','Costa Rica','Cuba','Dominica','Dominican Republic','El Salvador','Grenada','Guatemala','Haiti','Honduras','Jamaica','Mexico','Nicaragua','Panama','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Trinidad and Tobago','United States'],
+'North America':['Antigua and Barbuda','Bahamas','Barbados','Belize','Canada','Costa Rica','Cuba','Dominica','Dominican Republic','El Salvador','Greenland','Grenada','Guatemala','Haiti','Honduras','Jamaica','Mexico','Nicaragua','Panama','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Trinidad and Tobago','United States'],
 'Latin America & Caribbean':['Argentina','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela'],
 'Oceania':['Australia','Fiji','Kiribati','Marshall Islands','Micronesia','Nauru','New Zealand','Palau','Papua New Guinea','Samoa','Solomon Islands','Tonga','Tuvalu','Vanuatu']
+};
+
+const COUNTRY_SUBDIVISIONS={
+'Afghanistan':['Badakhshan','Badghis','Baghlan','Balkh','Bamyan','Daykundi','Farah','Faryab','Ghazni','Ghor','Helmand','Herat','Jowzjan','Kabul','Kandahar','Kapisa','Khost','Kunar','Kunduz','Laghman','Logar','Nangarhar','Nimruz','Nuristan','Paktia','Paktika','Panjshir','Parwan','Samangan','Sar-e Pol','Takhar','Urozgan','Wardak','Zabul'],
+'Albania':['Berat','Dibër','Durrës','Elbasan','Fier','Gjirokastër','Korçë','Kukës','Lezhë','Shkodër','Tirana','Vlorë'],
+'Algeria':['Adrar','Aïn Defla','Aïn Témouchent','Algiers','Annaba','Batna','Béchar','Béjaïa','Béni Abbès','Biskra','Blida','Bordj Badji Mokhtar','Bordj Bou Arréridj','Bouira','Boumerdès','Chlef','Constantine','Djanet','Djelfa','El Bayadh','El M\'Ghair','El Menia','El Oued','El Tarf','Ghardaïa','Guelma','Illizi','In Guezzam','In Salah','Jijel','Khenchela','Laghouat','M\'Sila','Mascara','Médéa','Mila','Mostaganem','Naâma','Oran','Ouargla','Ouled Djellal','Oum El Bouaghi','Relizane','Saïda','Sétif','Sidi Bel Abbès','Skikda','Souk Ahras','Tamanrasset','Tébessa','Tiaret','Timimoun','Tindouf','Tipaza','Tissemsilt','Tizi Ouzou','Tlemcen','Touggourt'],
+'Andorra':['Andorra la Vella','Canillo','Encamp','Escaldes-Engordany','La Massana','Ordino','Sant Julià de Lòria'],
+'Angola':['Bengo','Benguela','Bié','Cabinda','Cuando Cubango','Cuanza Norte','Cuanza Sul','Cunene','Huambo','Huíla','Luanda','Lunda Norte','Lunda Sul','Malanje','Moxico','Namibe','Uíge','Zaire'],
+'Antigua and Barbuda':['Barbuda','Redonda','Saint George','Saint John','Saint Mary','Saint Paul','Saint Peter','Saint Philip'],
+'Argentina':['Autonomous City of Buenos Aires','Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'],
+'Armenia':['Aragatsotn','Ararat','Armavir','Gegharkunik','Kotayk','Lori','Shirak','Syunik','Tavush','Vayots Dzor','Yerevan'],
+'Australia':['Australian Capital Territory','New South Wales','Northern Territory','Queensland','South Australia','Tasmania','Victoria','Western Australia'],
+'Austria':['Burgenland','Carinthia','Lower Austria','Salzburg','Styria','Tyrol','Upper Austria','Vienna','Vorarlberg'],
+'Azerbaijan':['Absheron-Khizi','Baku','Central Aran','Daghlig Shirvan','Ganja-Dashkasan','Gazakh-Tovuz','Guba-Khachmaz','Karabakh','Lankaran-Astara','Mil-Mughan','Nakhchivan','Shaki-Zagatala','Shirvan-Salyan','East Zangezur'],
+'Bahamas':['Acklins','Berry Islands','Bimini','Black Point','Cat Island','Central Abaco','Central Andros','Central Eleuthera','City of Freeport','Crooked Island','East Grand Bahama','Exuma','Grand Cay','Harbour Island','Hope Town','Inagua','Long Island','Mangrove Cay','Mayaguana','Moore\'s Island','New Providence','North Abaco','North Andros','North Eleuthera','Ragged Island','Rum Cay','San Salvador','South Abaco','South Andros','South Eleuthera','Spanish Wells','West Grand Bahama'],
+'Bahrain':['Capital Governorate','Muharraq Governorate','Northern Governorate','Southern Governorate'],
+'Bangladesh':['Barishal','Chattogram','Dhaka','Khulna','Mymensingh','Rajshahi','Rangpur','Sylhet'],
+'Barbados':['Christ Church','Saint Andrew','Saint George','Saint James','Saint John','Saint Joseph','Saint Lucy','Saint Michael','Saint Peter','Saint Philip','Saint Thomas'],
+'Belarus':['Brest Region','Gomel Region','Grodno Region','Minsk','Minsk Region','Mogilev Region','Vitebsk Region'],
+'Belgium':['Antwerp','Brussels-Capital Region','East Flanders','Flemish Brabant','Hainaut','Liège','Limburg','Luxembourg','Namur','Walloon Brabant','West Flanders'],
+'Belize':['Belize','Cayo','Corozal','Orange Walk','Stann Creek','Toledo'],
+'Benin':['Alibori','Atakora','Atlantique','Borgou','Collines','Donga','Kouffo','Littoral','Mono','Ouémé','Plateau','Zou'],
+'Bhutan':['Bumthang','Chukha','Dagana','Gasa','Haa','Lhuntse','Mongar','Paro','Pemagatshel','Punakha','Samdrup Jongkhar','Samtse','Sarpang','Thimphu','Trashigang','Trashiyangtse','Trongsa','Tsirang','Wangdue Phodrang','Zhemgang'],
+'Bolivia':['Beni','Chuquisaca','Cochabamba','La Paz','Oruro','Pando','Potosí','Santa Cruz','Tarija'],
+'Bosnia and Herzegovina':['Brčko District','Federation of Bosnia and Herzegovina','Republika Srpska'],
+'Botswana':['Central','Chobe','Francistown','Gaborone','Ghanzi','Jwaneng','Kgalagadi','Kgatleng','Kweneng','Lobatse','North-East','North-West','Selibe Phikwe','South-East','Southern','Sowa Town'],
+'Brazil':['Acre','Alagoas','Amapá','Amazonas','Bahia','Ceará','Distrito Federal','Espírito Santo','Goiás','Maranhão','Mato Grosso','Mato Grosso do Sul','Minas Gerais','Pará','Paraíba','Paraná','Pernambuco','Piauí','Rio de Janeiro','Rio Grande do Norte','Rio Grande do Sul','Rondônia','Roraima','Santa Catarina','São Paulo','Sergipe','Tocantins'],
+'Brunei':['Belait','Brunei-Muara','Temburong','Tutong'],
+'Bulgaria':['Blagoevgrad','Burgas','Dobrich','Gabrovo','Haskovo','Kardzhali','Kyustendil','Lovech','Montana','Pazardzhik','Pernik','Pleven','Plovdiv','Razgrad','Ruse','Shumen','Silistra','Sliven','Smolyan','Sofia City','Sofia Province','Stara Zagora','Targovishte','Varna','Veliko Tarnovo','Vidin','Vratsa','Yambol'],
+'Burkina Faso':['Boucle du Mouhoun','Cascades','Centre','Centre-Est','Centre-Nord','Centre-Ouest','Centre-Sud','Est','Hauts-Bassins','Nord','Plateau-Central','Sahel','Sud-Ouest'],
+'Burundi':['Bubanza','Bujumbura Mairie','Bujumbura Rural','Bururi','Cankuzo','Cibitoke','Gitega','Karuzi','Kayanza','Kirundo','Makamba','Muramvya','Muyinga','Mwaro','Ngozi','Rumonge','Rutana','Ruyigi'],
+'Cabo Verde':['Boa Vista','Brava','Maio','Mosteiros','Paul','Porto Novo','Praia','Ribeira Brava','Ribeira Grande','Ribeira Grande de Santiago','Sal','Santa Catarina','Santa Catarina do Fogo','Santa Cruz','São Domingos','São Filipe','São Lourenço dos Órgãos','São Miguel','São Salvador do Mundo','São Vicente','Tarrafal','Tarrafal de São Nicolau'],
+'Cambodia':['Banteay Meanchey','Battambang','Kampong Cham','Kampong Chhnang','Kampong Speu','Kampong Thom','Kampot','Kandal','Kep','Koh Kong','Kratié','Mondulkiri','Oddar Meanchey','Pailin','Phnom Penh','Preah Sihanouk','Preah Vihear','Prey Veng','Pursat','Ratanakiri','Siem Reap','Stung Treng','Svay Rieng','Takéo','Tboung Khmum'],
+'Cameroon':['Adamawa','Centre','East','Far North','Littoral','North','Northwest','South','Southwest','West'],
+'Canada':['Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon'],
+'Central African Republic':['Bamingui-Bangoran','Bangui','Basse-Kotto','Haut-Mbomou','Haute-Kotto','Kémo','Lobaye','Mambéré-Kadéï','Mbomou','Nana-Grébizi','Nana-Mambéré','Ombella-M\'Poko','Ouaka','Ouham','Ouham-Pendé','Sangha-Mbaéré','Vakaga'],
+'Chad':['Bahr el Gazel','Batha','Borkou','Chari-Baguirmi','Ennedi-Est','Ennedi-Ouest','Guéra','Hadjer-Lamis','Kanem','Lac','Logone Occidental','Logone Oriental','Mandoul','Mayo-Kebbi Est','Mayo-Kebbi Ouest','Moyen-Chari','N\'Djamena','Ouaddaï','Salamat','Sila','Tandjilé','Tibesti','Wadi Fira'],
+'Chile':['Aisén','Antofagasta','Arica y Parinacota','Atacama','Biobío','Coquimbo','La Araucanía','Libertador General Bernardo O\'Higgins','Los Lagos','Los Ríos','Magallanes','Maule','Ñuble','Santiago Metropolitan','Tarapacá','Valparaíso'],
+'China':['Anhui','Beijing','Chongqing','Fujian','Gansu','Guangdong','Guangxi','Guizhou','Hainan','Hebei','Heilongjiang','Henan','Hubei','Hunan','Inner Mongolia','Jiangsu','Jiangxi','Jilin','Liaoning','Macau','Ningxia','Qinghai','Shaanxi','Shandong','Shanghai','Shanxi','Sichuan','Tianjin','Tibet','Xinjiang','Yunnan','Zhejiang'],
+'Colombia':['Amazonas','Antioquia','Arauca','Atlántico','Bogotá','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'],
+'Comoros':['Anjouan','Grande Comore','Mohéli'],
+'Congo':['Bouenza','Brazzaville','Cuvette','Cuvette-Ouest','Kouilou','Lékoumou','Likouala','Niari','Plateaux','Pointe-Noire','Pool','Sangha'],
+'Costa Rica':['Alajuela','Cartago','Guanacaste','Heredia','Limón','Puntarenas','San José'],
+'Croatia':['Bjelovar-Bilogora','Brod-Posavina','Dubrovnik-Neretva','Istria','Karlovac','Koprivnica-Križevci','Krapina-Zagorje','Lika-Senj','Međimurje','Osijek-Baranja','Požega-Slavonia','Primorje-Gorski Kotar','Šibenik-Knin','Sisak-Moslavina','Split-Dalmatia','Varaždin','Virovitica-Podravina','Vukovar-Syrmia','Zadar','Zagreb','Zagreb County'],
+'Cuba':['Artemisa','Camagüey','Ciego de Ávila','Cienfuegos','Granma','Guantánamo','Havana','Holguín','Isla de la Juventud','Las Tunas','Matanzas','Mayabeque','Pinar del Río','Sancti Spíritus','Santiago de Cuba','Villa Clara'],
+'Cyprus':['Famagusta','Kyrenia','Larnaca','Limassol','Nicosia','Paphos'],
+'Czechia':['Central Bohemian','Hradec Králové','Karlovy Vary','Liberec','Moravian-Silesian','Olomouc','Pardubice','Plzeň','Prague','South Bohemian','South Moravian','Ústí nad Labem','Vysočina','Zlín'],
+'Democratic Republic of the Congo':['Bas-Uele','Équateur','Haut-Katanga','Haut-Lomami','Haut-Uele','Ituri','Kasaï','Kasaï-Central','Kasaï-Oriental','Kinshasa','Kongo-Central','Kwango','Kwilu','Lomami','Lualaba','Mai-Ndombe','Maniema','Mongala','Nord-Kivu','Nord-Ubangi','Sankuru','Sud-Kivu','Sud-Ubangi','Tanganyika','Tshopo','Tshuapa'],
+'Denmark':['Capital Region of Denmark','Central Denmark Region','North Denmark Region','Region of Southern Denmark','Region Zealand'],
+'Djibouti':['Ali Sabieh','Arta','Dikhil','Djibouti','Obock','Tadjourah'],
+'Dominica':['Saint Andrew','Saint David','Saint George','Saint John','Saint Joseph','Saint Luke','Saint Mark','Saint Patrick','Saint Paul','Saint Peter'],
+'Dominican Republic':['Azua','Baoruco','Barahona','Dajabón','Distrito Nacional','Duarte','El Seibo','Elías Piña','Espaillat','Hato Mayor','Hermanas Mirabal','Independencia','La Altagracia','La Romana','La Vega','María Trinidad Sánchez','Monseñor Nouel','Monte Cristi','Monte Plata','Pedernales','Peravia','Puerto Plata','Samaná','San Cristóbal','San José de Ocoa','San Juan','San Pedro de Macorís','Sánchez Ramírez','Santiago','Santiago Rodríguez','Santo Domingo','Valverde'],
+'Ecuador':['Azuay','Bolívar','Cañar','Carchi','Chimborazo','Cotopaxi','El Oro','Esmeraldas','Galápagos','Guayas','Imbabura','Loja','Los Ríos','Manabí','Morona Santiago','Napo','Orellana','Pastaza','Pichincha','Santa Elena','Santo Domingo de los Tsáchilas','Sucumbíos','Tungurahua','Zamora Chinchipe'],
+'Egypt':['Alexandria','Aswan','Asyut','Beheira','Beni Suef','Cairo','Dakahlia','Damietta','Faiyum','Gharbia','Giza','Ismailia','Kafr El Sheikh','Luxor','Matrouh','Minya','Monufia','New Valley','North Sinai','Port Said','Qalyubia','Qena','Red Sea','Sharqia','Sohag','South Sinai','Suez'],
+'El Salvador':['Ahuachapán','Cabañas','Chalatenango','Cuscatlán','La Libertad','La Paz','La Unión','Morazán','San Miguel','San Salvador','San Vicente','Santa Ana','Sonsonate','Usulután'],
+'Equatorial Guinea':['Annobón','Bioko Norte','Bioko Sur','Centro Sur','Djibloho','Kié-Ntem','Litoral','Wele-Nzas'],
+'Eritrea':['Anseba','Debub','Debubawi Keyih Bahri','Gash-Barka','Maekel','Semienawi Keyih Bahri'],
+'Estonia':['Harju','Hiiu','Ida-Viru','Järva','Jõgeva','Lääne','Lääne-Viru','Pärnu','Põlva','Rapla','Saare','Tartu','Valga','Viljandi','Võru'],
+'Eswatini':['Hhohho','Lubombo','Manzini','Shiselweni'],
+'Ethiopia':['Addis Ababa','Afar','Amhara','Benishangul-Gumuz','Central Ethiopia','Dire Dawa','Gambela','Harari','Oromia','Sidama','Somali','South Ethiopia','South West Ethiopia Peoples','Tigray'],
+'Fiji':['Ba','Bua','Cakaudrove','Kadavu','Lau','Lomaiviti','Macuata','Nadroga-Navosa','Naitasiri','Namosi','Ra','Rewa','Rotuma','Serua','Tailevu'],
+'Finland':['Åland','Central Finland','Central Ostrobothnia','Kainuu','Kanta-Häme','Kymenlaakso','Lapland','North Karelia','North Ostrobothnia','North Savo','Ostrobothnia','Päijät-Häme','Pirkanmaa','Satakunta','South Karelia','South Ostrobothnia','South Savo','Southwest Finland','Uusimaa'],
+'France':['Auvergne-Rhône-Alpes','Bourgogne-Franche-Comté','Brittany','Centre-Val de Loire','Corsica','Grand Est','Guadeloupe','French Guiana','Hauts-de-France','Île-de-France','Martinique','Mayotte','Normandy','Nouvelle-Aquitaine','Occitanie','Pays de la Loire','Provence-Alpes-Côte d\'Azur','Réunion'],
+'Gabon':['Estuaire','Haut-Ogooué','Moyen-Ogooué','Ngounié','Nyanga','Ogooué-Ivindo','Ogooué-Lolo','Ogooué-Maritime','Woleu-Ntem'],
+'Gambia':['Banjul','Central River','Lower River','North Bank','Upper River','West Coast'],
+'Georgia':['Abkhazia','Adjara','Guria','Imereti','Kakheti','Kvemo Kartli','Mtskheta-Mtianeti','Racha-Lechkhumi and Kvemo Svaneti','Samegrelo-Zemo Svaneti','Samtskhe-Javakheti','Shida Kartli','Tbilisi'],
+'Germany':['Baden-Württemberg','Bavaria','Berlin','Brandenburg','Bremen','Hamburg','Hesse','Lower Saxony','Mecklenburg-Vorpommern','North Rhine-Westphalia','Rhineland-Palatinate','Saarland','Saxony','Saxony-Anhalt','Schleswig-Holstein','Thuringia'],
+'Ghana':['Ahafo','Ashanti','Bono','Bono East','Central','Eastern','Greater Accra','North East','Northern','Oti','Savannah','Upper East','Upper West','Volta','Western','Western North'],
+'Greece':['Attica','Central Greece','Central Macedonia','Crete','Eastern Macedonia and Thrace','Epirus','Ionian Islands','Mount Athos','North Aegean','Peloponnese','South Aegean','Thessaly','Western Greece','Western Macedonia'],
+'Greenland':['Avannaata','Kujalleq','Northeast Greenland National Park','Qeqertalik','Qeqqata','Sermersooq'],
+'Grenada':['Carriacou and Petite Martinique','Saint Andrew','Saint David','Saint George','Saint John','Saint Mark','Saint Patrick'],
+'Guatemala':['Alta Verapaz','Baja Verapaz','Chimaltenango','Chiquimula','El Progreso','Escuintla','Guatemala','Huehuetenango','Izabal','Jalapa','Jutiapa','Petén','Quetzaltenango','Quiché','Retalhuleu','Sacatepéquez','San Marcos','Santa Rosa','Sololá','Suchitepéquez','Totonicapán','Zacapa'],
+'Guinea':['Boké','Conakry','Faranah','Kankan','Kindia','Labé','Mamou','Nzérékoré'],
+'Guinea-Bissau':['Bafatá','Biombo','Bissau','Bolama','Cacheu','Gabú','Oio','Quinara','Tombali'],
+'Guyana':['Barima-Waini','Cuyuni-Mazaruni','Demerara-Mahaica','East Berbice-Corentyne','Essequibo Islands-West Demerara','Mahaica-Berbice','Pomeroon-Supenaam','Potaro-Siparuni','Upper Demerara-Berbice','Upper Takutu-Upper Essequibo'],
+'Haiti':['Artibonite','Centre','Grand\'Anse','Nippes','Nord','Nord-Est','Nord-Ouest','Ouest','Sud','Sud-Est'],
+'Honduras':['Atlántida','Choluteca','Colón','Comayagua','Copán','Cortés','El Paraíso','Francisco Morazán','Gracias a Dios','Intibucá','Islas de la Bahía','La Paz','Lempira','Ocotepeque','Olancho','Santa Bárbara','Valle','Yoro'],
+'Hong Kong':['Central and Western','Eastern','Islands','Kowloon City','Kwai Tsing','Kwun Tong','North','Sai Kung','Sha Tin','Sham Shui Po','Southern','Tai Po','Tsuen Wan','Tuen Mun','Wan Chai','Wong Tai Sin','Yau Tsim Mong','Yuen Long'],
+'Hungary':['Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Budapest','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'],
+'Iceland':['Capital Region','Eastern Region','Northeastern Region','Northwestern Region','Southern Peninsula','Southern Region','Western Region','Westfjords'],
+'India':['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'],
+'Indonesia':['Aceh','Bali','Bangka Belitung Islands','Banten','Bengkulu','Central Java','Central Kalimantan','Central Papua','Central Sulawesi','East Java','East Kalimantan','East Nusa Tenggara','Gorontalo','Highland Papua','Jakarta','Jambi','Lampung','Maluku','North Kalimantan','North Maluku','North Sulawesi','North Sumatra','Papua','Riau','Riau Islands','South Kalimantan','South Papua','South Sulawesi','South Sumatra','Southeast Sulawesi','Southwest Papua','West Java','West Kalimantan','West Nusa Tenggara','West Papua','West Sulawesi','West Sumatra','Yogyakarta'],
+'Iran':['Alborz','Ardabil','Bushehr','Chaharmahal and Bakhtiari','East Azerbaijan','Fars','Gilan','Golestan','Hamadan','Hormozgan','Ilam','Isfahan','Kerman','Kermanshah','Khuzestan','Kohgiluyeh and Boyer-Ahmad','Kurdistan','Lorestan','Markazi','Mazandaran','North Khorasan','Qazvin','Qom','Razavi Khorasan','Semnan','Sistan and Baluchestan','South Khorasan','Tehran','West Azerbaijan','Yazd','Zanjan'],
+'Iraq':['Al Anbar','Al-Qādisiyyah','Babylon','Baghdad','Basra','Dhi Qar','Diyala','Duhok','Erbil','Halabja','Karbala','Kirkuk','Maysan','Muthanna','Najaf','Nineveh','Saladin','Sulaymaniyah','Wasit'],
+'Ireland':['Carlow','Cavan','Clare','Cork','Donegal','Dublin','Galway','Kerry','Kildare','Kilkenny','Laois','Leitrim','Limerick','Longford','Louth','Mayo','Meath','Monaghan','Offaly','Roscommon','Sligo','Tipperary','Waterford','Westmeath','Wexford','Wicklow'],
+'Israel':['Central District','Haifa District','Jerusalem District','Northern District','Southern District','Tel Aviv District'],
+'Italy':['Abruzzo','Aosta Valley','Apulia','Basilicata','Calabria','Campania','Emilia-Romagna','Friuli Venezia Giulia','Lazio','Liguria','Lombardy','Marche','Molise','Piedmont','Sardinia','Sicily','Trentino-Alto Adige','Tuscany','Umbria','Veneto'],
+'Ivory Coast':['Abidjan','Bas-Sassandra','Comoé','Denguélé','Gôh-Djiboua','Lacs','Lagunes','Montagnes','Sassandra-Marahoué','Savanes','Vallée du Bandama','Woroba','Yamoussoukro','Zanzan'],
+'Jamaica':['Clarendon','Hanover','Kingston','Manchester','Portland','Saint Andrew','Saint Ann','Saint Catherine','Saint Elizabeth','Saint James','Saint Mary','Saint Thomas','Trelawny','Westmoreland'],
+'Japan':['Aichi','Akita','Aomori','Chiba','Ehime','Fukui','Fukuoka','Fukushima','Gifu','Gunma','Hiroshima','Hokkaido','Hyogo','Ibaraki','Ishikawa','Iwate','Kagawa','Kagoshima','Kanagawa','Kochi','Kumamoto','Kyoto','Mie','Miyagi','Miyazaki','Nagano','Nagasaki','Nara','Niigata','Oita','Okayama','Okinawa','Osaka','Saga','Saitama','Shiga','Shimane','Shizuoka','Tochigi','Tokushima','Tokyo','Tottori','Toyama','Wakayama','Yamagata','Yamaguchi','Yamanashi'],
+'Jordan':['Ajloun','Amman','Aqaba','Balqa','Irbid','Jerash','Karak','Ma\'an','Madaba','Mafraq','Tafilah','Zarqa'],
+'Kazakhstan':['Abai','Akmola','Aktobe','Almaty','Almaty City','Astana','Atyrau','Baikonur','East Kazakhstan','Jambyl','Jetisu','Karaganda','Kostanay','Kyzylorda','Mangystau','North Kazakhstan','Pavlodar','Shymkent','Turkistan','Ulytau','West Kazakhstan'],
+'Kenya':['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang\'a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'],
+'Kiribati':['Gilbert Islands','Line Islands','Phoenix Islands'],
+'Kosovo':['Ferizaj','Gjakova','Gjilan','Mitrovica','Peja','Pristina','Prizren'],
+'Kuwait':['Al Ahmadi','Al Asimah','Al Farwaniyah','Al Jahra','Hawalli','Mubarak Al-Kabeer'],
+'Kyrgyzstan':['Batken','Bishkek','Chüy','Issyk-Kul','Jalal-Abad','Naryn','Osh','Osh City','Talas'],
+'Laos':['Attapeu','Bokeo','Bolikhamsai','Champasak','Houaphanh','Khammouane','Luang Namtha','Luang Prabang','Oudomxay','Phongsaly','Salavan','Savannakhet','Sekong','Vientiane','Vientiane Prefecture','Xaignabouli','Xaisomboun','Xiangkhouang'],
+'Latvia':['Kurzeme','Latgale','Riga','Vidzeme','Zemgale'],
+'Lebanon':['Akkar','Baalbek-Hermel','Beirut','Beqaa','Mount Lebanon','Nabatieh','North','South'],
+'Lesotho':['Berea','Butha-Buthe','Leribe','Mafeteng','Maseru','Mohale\'s Hoek','Mokhotlong','Qacha\'s Nek','Quthing','Thaba-Tseka'],
+'Liberia':['Bomi','Bong','Gbarpolu','Grand Bassa','Grand Cape Mount','Grand Gedeh','Grand Kru','Lofa','Margibi','Maryland','Montserrado','Nimba','River Cess','River Gee','Sinoe'],
+'Libya':['Al Wahat','Benghazi','Derna','Ghat','Jabal al Akhdar','Jabal al Gharbi','Jafara','Jufra','Kufra','Marj','Misrata','Murqub','Murzuq','Nalut','Nuqat al Khams','Sabha','Sirte','Tripoli','Ubari','Wadi al Hayaa','Wadi al Shatii','Zawiya'],
+'Liechtenstein':['Balzers','Eschen','Gamprin','Mauren','Planken','Ruggell','Schaan','Schellenberg','Triesen','Triesenberg','Vaduz'],
+'Lithuania':['Alytus','Kaunas','Klaipėda','Marijampolė','Panevėžys','Šiauliai','Tauragė','Telšiai','Utena','Vilnius'],
+'Luxembourg':['Capellen','Clervaux','Diekirch','Echternach','Esch-sur-Alzette','Grevenmacher','Luxembourg','Mersch','Redange','Remich','Vianden','Wiltz'],
+'Madagascar':['Alaotra-Mangoro','Amoron\'i Mania','Analamanga','Analanjirofo','Androy','Anosy','Atsimo-Andrefana','Atsimo-Atsinanana','Atsinanana','Betsiboka','Boeny','Bongolava','Diana','Fitovinany','Haute Matsiatra','Ihorombe','Itasy','Melaky','Menabe','Sava','Sofia','Vakinankaratra','Vatovavy'],
+'Malawi':['Balaka','Blantyre','Chikwawa','Chiradzulu','Chitipa','Dedza','Dowa','Karonga','Kasungu','Likoma','Lilongwe','Machinga','Mangochi','Mchinji','Mulanje','Mwanza','Mzimba','Neno','Nkhata Bay','Nkhotakota','Nsanje','Ntcheu','Ntchisi','Phalombe','Rumphi','Salima','Thyolo','Zomba'],
+'Malaysia':['Johor','Kedah','Kelantan','Kuala Lumpur','Labuan','Malacca','Negeri Sembilan','Pahang','Penang','Perak','Perlis','Putrajaya','Sabah','Sarawak','Selangor','Terengganu'],
+'Maldives':['Addu City','Alif Alif','Alif Dhaal','Baa','Dhaalu','Faafu','Fuvahmulah','Gaafu Alif','Gaafu Dhaal','Gnaviyani','Haa Alif','Haa Dhaal','Kaafu','Laamu','Lhaviyani','Malé','Meemu','Noonu','Raa','Shaviyani','Thaa','Vaavu'],
+'Mali':['Bamako','Gao','Kayes','Kidal','Koulikoro','Ménaka','Mopti','Ségou','Sikasso','Taoudénit','Tombouctou'],
+'Malta':['Gozo','Northern','Northern Harbour','South Eastern','Southern Harbour','Western'],
+'Marshall Islands':['Ailinglaplap','Ailuk','Arno','Aur','Bikini & Kili','Ebon','Enewetak & Ujelang','Jabat','Jaluit','Kwajalein','Lae','Lib','Likiep','Majuro','Maloelap','Mejit','Mili','Namdrik','Namu','Rongelap','Ujae','Utrik','Wotho','Wotje'],
+'Mauritania':['Adrar','Assaba','Brakna','Dakhlet Nouadhibou','Gorgol','Guidimaka','Hodh Ech Chargui','Hodh El Gharbi','Inchiri','Nouakchott-Nord','Nouakchott-Ouest','Nouakchott-Sud','Tagant','Tiris Zemmour','Trarza'],
+'Mauritius':['Agaléga','Black River','Flacq','Grand Port','Moka','Pamplemousses','Plaines Wilhems','Port Louis','Rivière du Rempart','Rodrigues','Savanne'],
+'Mexico':['Aguascalientes','Baja California','Baja California Sur','Campeche','Chiapas','Chihuahua','Coahuila','Colima','Durango','Guanajuato','Guerrero','Hidalgo','Jalisco','México','Mexico City','Michoacán','Morelos','Nayarit','Nuevo León','Oaxaca','Puebla','Querétaro','Quintana Roo','San Luis Potosí','Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas'],
+'Micronesia':['Chuuk','Kosrae','Pohnpei','Yap'],
+'Moldova':['Anenii Noi','Bălți','Basarabeasca','Bender','Briceni','Cahul','Călărași','Cantemir','Căușeni','Chișinău','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Gagauzia','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Șoldănești','Soroca','Ștefan Vodă','Strășeni','Taraclia','Telenești','Transnistria','Ungheni'],
+'Monaco':['Fontvieille','La Condamine','Monaco-Ville','Monte-Carlo'],
+'Mongolia':['Arkhangai','Bayan-Ölgii','Bayankhongor','Bulgan','Darkhan-Uul','Dornod','Dornogovi','Dundgovi','Govi-Altai','Govisümber','Khentii','Khovd','Khövsgöl','Ömnögovi','Orkhon','Övörkhangai','Selenge','Sükhbaatar','Töv','Ulaanbaatar','Uvs','Zavkhan'],
+'Montenegro':['Andrijevica','Bar','Berane','Bijelo Polje','Budva','Cetinje','Danilovgrad','Gusinje','Herceg Novi','Kolašin','Kotor','Mojkovac','Nikšić','Petnjica','Plav','Pljevlja','Plužine','Podgorica','Rožaje','Šavnik','Tivat','Tuzi','Ulcinj','Žabljak','Zeta'],
+'Morocco':['Béni Mellal-Khénifra','Casablanca-Settat','Dakhla-Oued Ed-Dahab','Drâa-Tafilalet','Fès-Meknès','Guelmim-Oued Noun','Laâyoune-Sakia El Hamra','Marrakesh-Safi','Oriental','Rabat-Salé-Kénitra','Souss-Massa','Tanger-Tetouan-Al Hoceima'],
+'Mozambique':['Cabo Delgado','Gaza','Inhambane','Manica','Maputo','Maputo City','Nampula','Niassa','Sofala','Tete','Zambézia'],
+'Myanmar':['Ayeyarwady','Bago','Chin','Kachin','Kayah','Kayin','Magway','Mandalay','Mon','Naypyidaw','Rakhine','Sagaing','Shan','Tanintharyi','Yangon'],
+'Namibia':['Erongo','Hardap','ǁKaras','Kavango East','Kavango West','Khomas','Kunene','Ohangwena','Omaheke','Omusati','Oshana','Oshikoto','Otjozondjupa','Zambezi'],
+'Nauru':['Aiwo','Anabar','Anetan','Anibare','Baitsi','Boe','Buada','Denigomodu','Ewa','Ijuw','Meneng','Nibok','Uaboe','Yaren'],
+'Nepal':['Bagmati','Gandaki','Karnali','Koshi','Lumbini','Madhesh','Sudurpashchim'],
+'Netherlands':['Drenthe','Flevoland','Friesland','Gelderland','Groningen','Limburg','North Brabant','North Holland','Overijssel','South Holland','Utrecht','Zeeland'],
+'New Zealand':['Auckland','Bay of Plenty','Canterbury','Chatham Islands','Gisborne','Hawke\'s Bay','Manawatū-Whanganui','Marlborough','Nelson','Northland','Otago','Southland','Taranaki','Tasman','Waikato','Wellington','West Coast'],
+'Nicaragua':['Boaco','Carazo','Chinandega','Chontales','Estelí','Granada','Jinotega','León','Madriz','Managua','Masaya','Matagalpa','North Caribbean Coast','Nueva Segovia','Río San Juan','Rivas','South Caribbean Coast'],
+'Niger':['Agadez','Diffa','Dosso','Maradi','Niamey','Tahoua','Tillabéri','Zinder'],
+'Nigeria':['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','Federal Capital Territory','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'],
+'North Korea':['Chagang','Kangwon','North Hamgyong','North Hwanghae','North Pyongan','Pyongyang','Rason','Ryanggang','South Hamgyong','South Hwanghae','South Pyongan'],
+'North Macedonia':['Eastern','Northeastern','Pelagonia','Polog','Skopje','Southeastern','Southwestern','Vardar'],
+'Norway':['Agder','Akershus','Buskerud','Finnmark','Innlandet','Møre og Romsdal','Nordland','Oslo','Østfold','Rogaland','Telemark','Troms','Trøndelag','Vestfold','Vestland'],
+'Oman':['Ad Dakhiliyah','Ad Dhahirah','Al Batinah North','Al Batinah South','Al Buraimi','Al Wusta','Ash Sharqiyah North','Ash Sharqiyah South','Dhofar','Musandam','Muscat'],
+'Pakistan':['Azad Kashmir','Balochistan','Gilgit-Baltistan','Islamabad Capital Territory','Khyber Pakhtunkhwa','Punjab','Sindh'],
+'Palau':['Aimeliik','Airai','Angaur','Hatohobei','Kayangel','Koror','Melekeok','Ngaraard','Ngarchelong','Ngardmau','Ngatpang','Ngchesar','Ngeremlengui','Ngiwal','Peleliu','Sonsorol'],
+'Palestine':['Bethlehem','Deir al-Balah','Gaza','Hebron','Jenin','Jericho','Jerusalem','Khan Yunis','Nablus','North Gaza','Qalqilya','Rafah','Ramallah and al-Bireh','Salfit','Tubas','Tulkarm'],
+'Panama':['Bocas del Toro','Chiriquí','Coclé','Colón','Darién','Emberá-Wounaan','Guna Yala','Herrera','Los Santos','Ngäbe-Buglé','Panamá','Panamá Oeste','Veraguas'],
+'Papua New Guinea':['Autonomous Region of Bougainville','Central','Chimbu','East New Britain','East Sepik','Eastern Highlands','Enga','Gulf','Hela','Jiwaka','Madang','Manus','Milne Bay','Morobe','National Capital District','New Ireland','Northern','Southern Highlands','West New Britain','West Sepik','Western','Western Highlands'],
+'Paraguay':['Alto Paraguay','Alto Paraná','Amambay','Asunción','Boquerón','Caaguazú','Caazapá','Canindeyú','Central','Concepción','Cordillera','Guairá','Itapúa','Misiones','Ñeembucú','Paraguarí','Presidente Hayes','San Pedro'],
+'Peru':['Amazonas','Áncash','Apurímac','Arequipa','Ayacucho','Cajamarca','Callao','Cusco','Huancavelica','Huánuco','Ica','Junín','La Libertad','Lambayeque','Lima','Loreto','Madre de Dios','Moquegua','Pasco','Piura','Puno','San Martín','Tacna','Tumbes','Ucayali'],
+'Philippines':['Bangsamoro','Bicol Region','Cagayan Valley','Calabarzon','Caraga','Central Luzon','Central Visayas','Cordillera Administrative Region','Davao Region','Eastern Visayas','Ilocos Region','Metro Manila','Mimaropa','Northern Mindanao','Soccsksargen','Western Visayas','Zamboanga Peninsula'],
+'Poland':['Greater Poland','Kuyavian-Pomeranian','Lesser Poland','Łódź','Lower Silesian','Lublin','Lubusz','Masovian','Opole','Podkarpackie','Podlaskie','Pomeranian','Silesian','Świętokrzyskie','Warmian-Masurian','West Pomeranian'],
+'Portugal':['Alentejo','Algarve','Azores','Centro','Lisbon','Madeira','Norte'],
+'Qatar':['Ad-Dawhah','Al Daayen','Al Khor','Al Rayyan','Al Shamal','Al Wakrah','Al-Shahaniya','Umm Salal'],
+'Romania':['Alba','Arad','Argeș','Bacău','Bihor','Bistrița-Năsăud','Botoșani','Brăila','Brașov','Bucharest','Buzău','Călărași','Caraș-Severin','Cluj','Constanța','Covasna','Dâmbovița','Dolj','Galați','Giurgiu','Gorj','Harghita','Hunedoara','Ialomița','Iași','Ilfov','Maramureș','Mehedinți','Mureș','Neamț','Olt','Prahova','Sălaj','Satu Mare','Sibiu','Suceava','Teleorman','Timiș','Tulcea','Vâlcea','Vaslui','Vrancea'],
+'Russia':['Adygea','Altai Krai','Altai Republic','Amur Oblast','Arkhangelsk Oblast','Astrakhan Oblast','Bashkortostan','Belgorod Oblast','Bryansk Oblast','Buryatia','Chechen Republic','Chelyabinsk Oblast','Chukotka','Chuvashia','Dagestan','Ingushetia','Irkutsk Oblast','Ivanovo Oblast','Jewish Autonomous Oblast','Kabardino-Balkaria','Kaliningrad Oblast','Kalmykia','Kaluga Oblast','Kamchatka Krai','Karachay-Cherkessia','Karelia','Kemerovo Oblast','Khabarovsk Krai','Khakassia','Khanty-Mansi','Kirov Oblast','Komi','Kostroma Oblast','Krasnodar Krai','Krasnoyarsk Krai','Kurgan Oblast','Kursk Oblast','Leningrad Oblast','Lipetsk Oblast','Magadan Oblast','Mari El','Mordovia','Moscow','Moscow Oblast','Murmansk Oblast','Nenets','Nizhny Novgorod Oblast','North Ossetia-Alania','Novgorod Oblast','Novosibirsk Oblast','Omsk Oblast','Orenburg Oblast','Oryol Oblast','Penza Oblast','Perm Krai','Primorsky Krai','Pskov Oblast','Rostov Oblast','Ryazan Oblast','Saint Petersburg','Sakha','Sakhalin Oblast','Samara Oblast','Saratov Oblast','Smolensk Oblast','Stavropol Krai','Sverdlovsk Oblast','Tambov Oblast','Tatarstan','Tomsk Oblast','Tula Oblast','Tuva','Tver Oblast','Tyumen Oblast','Udmurtia','Ulyanovsk Oblast','Vladimir Oblast','Volgograd Oblast','Vologda Oblast','Voronezh Oblast','Yamalo-Nenets','Yaroslavl Oblast','Zabaykalsky Krai'],
+'Rwanda':['Eastern Province','Kigali','Northern Province','Southern Province','Western Province'],
+'Saint Kitts and Nevis':['Christ Church Nichola Town','Saint Anne Sandy Point','Saint George Basseterre','Saint George Gingerland','Saint James Windward','Saint John Capisterre','Saint John Figtree','Saint Mary Cayon','Saint Paul Capisterre','Saint Paul Charlestown','Saint Peter Basseterre','Saint Thomas Lowland','Saint Thomas Middle Island','Trinity Palmetto Point'],
+'Saint Lucia':['Anse la Raye','Canaries','Castries','Choiseul','Dennery','Gros Islet','Laborie','Micoud','Soufrière','Vieux Fort'],
+'Saint Vincent and the Grenadines':['Charlotte','Grenadines','Saint Andrew','Saint David','Saint George','Saint Patrick'],
+'Samoa':['A\'ana','Aiga-i-le-Tai','Atua','Fa\'asaleleaga','Gaga\'emauga','Gagaifomauga','Palauli','Satupa\'itea','Tuamasaga','Va\'a-o-Fonoti','Vaisigano'],
+'San Marino':['Acquaviva','Borgo Maggiore','Chiesanuova','City of San Marino','Domagnano','Faetano','Fiorentino','Montegiardino','Serravalle'],
+'Sao Tome and Principe':['Água Grande','Cantagalo','Caué','Lembá','Lobata','Mé-Zóchi','Príncipe'],
+'Saudi Arabia':['Al Bahah','Al Jawf','Al Madinah','Al-Qassim','Asir','Eastern Province','Ha\'il','Jazan','Makkah','Najran','Northern Borders','Riyadh','Tabuk'],
+'Senegal':['Dakar','Diourbel','Fatick','Kaffrine','Kaolack','Kédougou','Kolda','Louga','Matam','Saint-Louis','Sédhiou','Tambacounda','Thiès','Ziguinchor'],
+'Serbia':['Belgrade','Bor','Braničevo','Central Banat','Jablanica','Kolubara','Mačva','Moravica','Nišava','North Bačka','North Banat','Pčinja','Pirot','Podunavlje','Pomoravlje','Rasina','Raška','South Bačka','South Banat','Srem','Šumadija','Toplica','West Bačka','Zaječar','Zlatibor'],
+'Seychelles':['Anse aux Pins','Anse Boileau','Anse Etoile','Anse Royale','Au Cap','Baie Lazare','Baie Sainte Anne','Beau Vallon','Bel Air','Bel Ombre','Cascade','English River','Glacis','Grand Anse Mahé','Grand Anse Praslin','Inner Islands','La Digue','Les Mamelles','Mont Buxton','Mont Fleuri','Plaisance','Pointe Larue','Port Glaud','Roche Caiman','Saint Louis','Takamaka'],
+'Sierra Leone':['Eastern Province','North West Province','Northern Province','Southern Province','Western Area'],
+'Singapore':['Central Region','East Region','North Region','North-East Region','West Region'],
+'Slovakia':['Banská Bystrica','Bratislava','Košice','Nitra','Prešov','Trenčín','Trnava','Žilina'],
+'Slovenia':['Carinthia','Central Sava','Central Slovenia','Coastal-Karst','Drava','Gorizia','Littoral-Inner Carniola','Lower Sava','Mura','Savinja','Southeast Slovenia','Upper Carniola'],
+'Solomon Islands':['Central','Choiseul','Guadalcanal','Honiara','Isabel','Makira-Ulawa','Malaita','Rennell and Bellona','Temotu','Western'],
+'Somalia':['Awdal','Bakool','Banaadir','Bari','Bay','Galguduud','Gedo','Hiiraan','Lower Juba','Lower Shabelle','Middle Juba','Middle Shabelle','Mudug','Nugaal','Sanaag','Sool','Togdheer','Woqooyi Galbeed'],
+'South Africa':['Eastern Cape','Free State','Gauteng','KwaZulu-Natal','Limpopo','Mpumalanga','North West','Northern Cape','Western Cape'],
+'South Korea':['Busan','Chungbuk','Chungnam','Daegu','Daejeon','Gangwon','Gwangju','Gyeongbuk','Gyeonggi','Gyeongnam','Incheon','Jeju','Jeonbuk','Jeonnam','Sejong','Seoul','Ulsan'],
+'South Sudan':['Central Equatoria','Eastern Equatoria','Jonglei','Lakes','Northern Bahr el Ghazal','Unity','Upper Nile','Warrap','Western Bahr el Ghazal','Western Equatoria'],
+'Spain':['Andalusia','Aragon','Asturias','Balearic Islands','Basque Country','Canary Islands','Cantabria','Castile and León','Castilla-La Mancha','Catalonia','Ceuta','Extremadura','Galicia','La Rioja','Madrid','Melilla','Murcia','Navarre','Valencian Community'],
+'Sri Lanka':['Central','Eastern','North Central','North Western','Northern','Sabaragamuwa','Southern','Uva','Western'],
+'Sudan':['Blue Nile','Central Darfur','East Darfur','Gedaref','Gezira','Kassala','Khartoum','North Darfur','North Kordofan','Northern','Red Sea','River Nile','Sennar','South Darfur','South Kordofan','West Darfur','West Kordofan','White Nile'],
+'Suriname':['Brokopondo','Commewijne','Coronie','Marowijne','Nickerie','Para','Paramaribo','Saramacca','Sipaliwini','Wanica'],
+'Sweden':['Blekinge','Dalarna','Gävleborg','Gotland','Halland','Jämtland','Jönköping','Kalmar','Kronoberg','Norrbotten','Örebro','Östergötland','Skåne','Södermanland','Stockholm','Uppsala','Värmland','Västerbotten','Västernorrland','Västmanland','Västra Götaland'],
+'Switzerland':['Aargau','Appenzell Ausserrhoden','Appenzell Innerrhoden','Basel-Landschaft','Basel-Stadt','Bern','Fribourg','Geneva','Glarus','Graubünden','Jura','Lucerne','Neuchâtel','Nidwalden','Obwalden','Schaffhausen','Schwyz','Solothurn','St. Gallen','Thurgau','Ticino','Uri','Valais','Vaud','Zug','Zürich'],
+'Syria':['Al-Hasakah','Al-Raqqah','Aleppo','As-Suwayda','Damascus','Daraa','Deir ez-Zor','Hama','Homs','Idlib','Latakia','Quneitra','Rif Dimashq','Tartus'],
+'Taiwan':['Changhua','Chiayi','Chiayi City','Hsinchu','Hsinchu City','Hualien','Kaohsiung','Keelung','Kinmen','Lienchiang','Miaoli','Nantou','New Taipei','Penghu','Pingtung','Taichung','Tainan','Taipei','Taitung','Taoyuan','Yilan','Yunlin'],
+'Tajikistan':['Districts of Republican Subordination','Dushanbe','Gorno-Badakhshan','Khatlon','Sughd'],
+'Tanzania':['Arusha','Dar es Salaam','Dodoma','Geita','Iringa','Kagera','Katavi','Kigoma','Kilimanjaro','Lindi','Manyara','Mara','Mbeya','Mjini Magharibi','Morogoro','Mtwara','Mwanza','Njombe','Pemba North','Pemba South','Pwani','Rukwa','Ruvuma','Shinyanga','Simiyu','Singida','Songwe','Tabora','Tanga','Unguja North','Unguja South'],
+'Thailand':['Amnat Charoen','Ang Thong','Bangkok','Bueng Kan','Buriram','Chachoengsao','Chai Nat','Chaiyaphum','Chanthaburi','Chiang Mai','Chiang Rai','Chonburi','Chumphon','Kalasin','Kamphaeng Phet','Kanchanaburi','Khon Kaen','Krabi','Lampang','Lamphun','Loei','Lopburi','Mae Hong Son','Maha Sarakham','Mukdahan','Nakhon Nayok','Nakhon Pathom','Nakhon Phanom','Nakhon Ratchasima','Nakhon Sawan','Nakhon Si Thammarat','Nan','Narathiwat','Nong Bua Lamphu','Nong Khai','Nonthaburi','Pathum Thani','Pattani','Phang Nga','Phatthalung','Phayao','Phetchabun','Phetchaburi','Phichit','Phitsanulok','Phra Nakhon Si Ayutthaya','Phrae','Phuket','Prachinburi','Prachuap Khiri Khan','Ranong','Ratchaburi','Rayong','Roi Et','Sa Kaeo','Sakon Nakhon','Samut Prakan','Samut Sakhon','Samut Songkhram','Saraburi','Satun','Sing Buri','Sisaket','Songkhla','Sukhothai','Suphan Buri','Surat Thani','Surin','Tak','Trang','Trat','Ubon Ratchathani','Udon Thani','Uthai Thani','Uttaradit','Yala','Yasothon'],
+'Timor-Leste':['Aileu','Ainaro','Atauro','Baucau','Bobonaro','Cova Lima','Dili','Ermera','Lautém','Liquiçá','Manatuto','Manufahi','Oecusse','Viqueque'],
+'Togo':['Centrale','Kara','Maritime','Plateaux','Savanes'],
+'Tonga':['ʻEua','Haʻapai','Niuas','Tongatapu','Vavaʻu'],
+'Trinidad and Tobago':['Arima','Chaguanas','Couva-Tabaquite-Talparo','Diego Martin','Mayaro-Rio Claro','Penal-Debe','Point Fortin','Port of Spain','Princes Town','San Fernando','San Juan-Laventille','Sangre Grande','Siparia','Tobago','Tunapuna-Piarco'],
+'Tunisia':['Ariana','Béja','Ben Arous','Bizerte','Gabès','Gafsa','Jendouba','Kairouan','Kasserine','Kebili','Kef','Mahdia','Manouba','Medenine','Monastir','Nabeul','Sfax','Sidi Bouzid','Siliana','Sousse','Tataouine','Tozeur','Tunis','Zaghouan'],
+'Turkey':['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Iğdır','Isparta','Istanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Şanlıurfa','Siirt','Sinop','Şırnak','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'],
+'Turkmenistan':['Ahal','Ashgabat','Balkan','Daşoguz','Lebap','Mary'],
+'Tuvalu':['Funafuti','Nanumanga','Nanumea','Niulakita','Niutao','Nui','Nukufetau','Nukulaelae','Vaitupu'],
+'Uganda':['Central Region','Eastern Region','Northern Region','Western Region'],
+'Ukraine':['Cherkasy Oblast','Chernihiv Oblast','Chernivtsi Oblast','Crimea','Dnipropetrovsk Oblast','Donetsk Oblast','Ivano-Frankivsk Oblast','Kharkiv Oblast','Kherson Oblast','Khmelnytskyi Oblast','Kirovohrad Oblast','Kyiv','Kyiv Oblast','Luhansk Oblast','Lviv Oblast','Mykolaiv Oblast','Odesa Oblast','Poltava Oblast','Rivne Oblast','Sevastopol','Sumy Oblast','Ternopil Oblast','Vinnytsia Oblast','Volyn Oblast','Zakarpattia Oblast','Zaporizhzhia Oblast','Zhytomyr Oblast'],
+'United Arab Emirates':['Abu Dhabi','Ajman','Dubai','Fujairah','Ras Al Khaimah','Sharjah','Umm Al Quwain'],
+'United Kingdom':['England','Northern Ireland','Scotland','Wales'],
+'United States':['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'],
+'Uruguay':['Artigas','Canelones','Cerro Largo','Colonia','Durazno','Flores','Florida','Lavalleja','Maldonado','Montevideo','Paysandú','Río Negro','Rivera','Rocha','Salto','San José','Soriano','Tacuarembó','Treinta y Tres'],
+'Uzbekistan':['Andijan','Bukhara','Fergana','Jizzakh','Karakalpakstan','Kashkadarya','Khorezm','Namangan','Navoiy','Samarkand','Sirdaryo','Surxondaryo','Tashkent','Tashkent City'],
+'Vanuatu':['Malampa','Penama','Sanma','Shefa','Tafea','Torba'],
+'Vatican City':['Vatican City'],
+'Venezuela':['Amazonas','Anzoátegui','Apure','Aragua','Barinas','Bolívar','Carabobo','Cojedes','Delta Amacuro','Dependencias Federales','Distrito Capital','Falcón','Guárico','La Guaira','Lara','Mérida','Miranda','Monagas','Nueva Esparta','Portuguesa','Sucre','Táchira','Trujillo','Yaracuy','Zulia'],
+'Vietnam':['An Giang','Bà Rịa–Vũng Tàu','Bắc Giang','Bắc Kạn','Bạc Liêu','Bắc Ninh','Bến Tre','Bình Định','Bình Dương','Bình Phước','Bình Thuận','Cà Mau','Cần Thơ','Cao Bằng','Đà Nẵng','Đắk Lắk','Đắk Nông','Điện Biên','Đồng Nai','Đồng Tháp','Gia Lai','Hà Giang','Hà Nam','Hanoi','Hà Tĩnh','Hải Dương','Hải Phòng','Hậu Giang','Ho Chi Minh City','Hòa Bình','Hưng Yên','Khánh Hòa','Kiên Giang','Kon Tum','Lai Châu','Lâm Đồng','Lạng Sơn','Lào Cai','Long An','Nam Định','Nghệ An','Ninh Bình','Ninh Thuận','Phú Thọ','Phú Yên','Quảng Bình','Quảng Nam','Quảng Ngãi','Quảng Ninh','Quảng Trị','Sóc Trăng','Sơn La','Tây Ninh','Thái Bình','Thái Nguyên','Thanh Hóa','Thừa Thiên Huế','Tiền Giang','Trà Vinh','Tuyên Quang','Vĩnh Long','Vĩnh Phúc','Yên Bái'],
+'Yemen':['Abyan','Aden','Al Bayda','Al Hudaydah','Al Jawf','Al Mahrah','Al Mahwit','Amran','Dhamar','Hadhramaut','Hajjah','Ibb','Lahij','Ma\'rib','Raymah','Saada','Sana\'a','Sana\'a City','Shabwah','Socotra','Taiz'],
+'Zambia':['Central','Copperbelt','Eastern','Luapula','Lusaka','Muchinga','Northern','North-Western','Southern','Western'],
+'Zimbabwe':['Bulawayo','Harare','Manicaland','Mashonaland Central','Mashonaland East','Mashonaland West','Masvingo','Matabeleland North','Matabeleland South','Midlands']
+};
+
+const MICROSTATE_COORDS={
+'Andorra':[42.5462,1.6016],
+'Antigua and Barbuda':[17.0608,-61.7964],
+'Bahrain':[26.0667,50.5577],
+'Barbados':[13.1939,-59.5432],
+'Cabo Verde':[16.0021,-24.0132],
+'Comoros':[-11.875,43.8722],
+'Dominica':[15.415,-61.371],
+'Grenada':[12.2628,-61.6042],
+'Hong Kong':[22.3193,114.1694],
+'Kiribati':[1.8709,-157.363],
+'Liechtenstein':[47.166,9.5554],
+'Maldives':[3.2028,73.2207],
+'Malta':[35.9375,14.3754],
+'Marshall Islands':[7.1315,171.1845],
+'Mauritius':[-20.3484,57.5522],
+'Micronesia':[6.8874,158.215],
+'Monaco':[43.7384,7.4246],
+'Nauru':[-0.5228,166.9315],
+'Palau':[7.515,134.5825],
+'Saint Kitts and Nevis':[17.3578,-62.783],
+'Saint Lucia':[13.9094,-60.9789],
+'Saint Vincent and the Grenadines':[12.9843,-61.2872],
+'Samoa':[-13.759,-172.1046],
+'San Marino':[43.9424,12.4578],
+'Sao Tome and Principe':[0.1864,6.6131],
+'Seychelles':[-4.6796,55.492],
+'Singapore':[1.3521,103.8198],
+'Tonga':[-21.179,-175.1982],
+'Tuvalu':[-7.1095,177.6493],
+'Vatican City':[41.9029,12.4534]
 };
 
 const allCountries=Object.entries(COUNTRY_DATA).flatMap(
 ([region,names])=>names.map(name=>({name,region}))
 );
 
-/* Natural Earth & Sub-region aliases */
 const COUNTRY_ALIASES={
 'united states of america':'United States',
 'usa':'United States',
@@ -1018,6 +1444,11 @@ const COUNTRY_ALIASES={
 'dem rep congo':'Democratic Republic of the Congo',
 'dem rep of the congo':'Democratic Republic of the Congo',
 'republic of the congo':'Congo',
+'central african rep':'Central African Republic',
+'s sudan':'South Sudan',
+'south sudan':'South Sudan',
+'eq guinea':'Equatorial Guinea',
+'equatorial guinea':'Equatorial Guinea',
 'cote d ivoire':'Ivory Coast',
 'republic of cote d ivoire':'Ivory Coast',
 'czech republic':'Czechia',
@@ -1038,7 +1469,16 @@ const COUNTRY_ALIASES={
 'lao pdr':'Laos',
 'viet nam':'Vietnam',
 'kyrgyz republic':'Kyrgyzstan',
-'hong kong sar':'Hong Kong'
+'hong kong sar':'Hong Kong',
+'sao tome and principe':'Sao Tome and Principe',
+'st kitts and nevis':'Saint Kitts and Nevis',
+'st lucia':'Saint Lucia',
+'st vincent and the grenadines':'Saint Vincent and the Grenadines',
+'antigua and barb':'Antigua and Barbuda',
+'marshall is':'Marshall Islands',
+'solomon is':'Solomon Islands',
+'vatican':'Vatican City',
+'holy see':'Vatican City'
 };
 
 const REGION_ALIASES={
@@ -1350,12 +1790,17 @@ let rawSupabaseRows=[];
 let activeRegion='';
 let activeCategory='';
 let selectedCountry='';
+let selectedState='';
 let countryFilter='';
 let currentPage=1;
 let publishedIds=new Set();
 let publishedCount=0;
-let globeInstance=null;
+let globeController=null;
 let globeFeatures=[];
+let countryBordersMesh=null;
+let activeStateFeatures=[];
+const stateBoundaryCache=new Map();
+let stateDataLoading=false;
 let supabaseClient=null;
 let dbCountries=[];
 let dbCategories=[];
@@ -1447,7 +1892,7 @@ function countryFromFeature(feature){
 const props=feature?.properties||{};
 const names=[
 props.ADMIN,props.NAME,props.name,
-props.NAME_LONG,props.SOVEREIGNT
+props.NAME_LONG,props.SOVEREIGNT,props.admin
 ].filter(Boolean);
 
 for(const rawName of names){
@@ -1463,6 +1908,35 @@ if(match)return match;
 return null;
 }
 
+function stateDisplayName(stateFeature){
+const p=stateFeature?.properties||{};
+return String(p.name||p.NAME||p.name_en||p.gn_name||'').trim();
+}
+
+function getStatesForCountry(countryName){
+if(!countryName||countryName==='Global')return [];
+const canonical=resolveCanonicalCountry(countryName);
+const geoMap=new Map();
+
+activeStateFeatures.forEach(f=>{
+  const sName=stateDisplayName(f);
+  if(sName)geoMap.set(normalizeSearchText(sName),{name:sName,feature:f});
+});
+
+const curatedList=COUNTRY_SUBDIVISIONS[canonical]||[];
+const mergedMap=new Map();
+
+geoMap.forEach((val,key)=>mergedMap.set(key,val));
+curatedList.forEach(sName=>{
+  const key=normalizeSearchText(sName);
+  if(!mergedMap.has(key)){
+    mergedMap.set(key,{name:sName,feature:null});
+  }
+});
+
+return [...mergedMap.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+
 function regionOf(country){
 const normalized=normalizeCountryName(country);
 if(normalized==='global')return 'Global';
@@ -1473,99 +1947,316 @@ normalizeCountryName(c.name)===normalizeCountryName(alias)
 )?.region||'';
 }
 
-function getFeatureCenter(feature){
-const p=feature?.properties||{};
-const lat=Number(p.LABEL_Y??p.label_y);
-const lng=Number(p.LABEL_X??p.label_x);
-
-if(Number.isFinite(lat)&&Number.isFinite(lng)&&(lat!==0||lng!==0)){
-return {lat,lng};
-}
-
-const points=[];
-
-function collect(value){
-if(!Array.isArray(value))return;
-if(value.length>=2&&typeof value[0]==='number'&&typeof value[1]==='number'){
-points.push([value[0],value[1]]);
-return;
-}
-value.forEach(collect);
-}
-
-collect(feature?.geometry?.coordinates);
-
-if(!points.length)return {lat:0,lng:0};
-
-const xs=points.map(p=>p[0]);
-const ys=points.map(p=>p[1]);
-
-return {
-lat:(Math.min(...ys)+Math.max(...ys))/2,
-lng:(Math.min(...xs)+Math.max(...xs))/2
+const ISO_NUM_TO_ALPHA2={
+"004":"af","008":"al","012":"dz","020":"ad","024":"ao","028":"ag","032":"ar","051":"am","036":"au","040":"at",
+"031":"az","044":"bs","048":"bh","050":"bd","052":"bb","112":"by","056":"be","084":"bz","204":"bj","064":"bt",
+"068":"bo","070":"ba","072":"bw","076":"br","096":"bn","100":"bg","854":"bf","108":"bi","132":"cv","116":"kh",
+"120":"cm","124":"ca","140":"cf","148":"td","152":"cl","156":"cn","170":"co","174":"km","178":"cg","180":"cd",
+"188":"cr","384":"ci","191":"hr","192":"cu","196":"cy","203":"cz","208":"dk","262":"dj","212":"dm","214":"do",
+"218":"ec","818":"eg","222":"sv","226":"gq","232":"er","233":"ee","748":"sz","231":"et","242":"fj","246":"fi",
+"250":"fr","266":"ga","270":"gm","268":"ge","276":"de","288":"gh","304":"gl","300":"gr","308":"gd","320":"gt",
+"324":"gn","624":"gw","328":"gy","332":"ht","340":"hn","348":"hu","352":"is","356":"in","360":"id","364":"ir",
+"368":"iq","372":"ie","376":"il","380":"it","388":"jm","392":"jp","400":"jo","398":"kz","404":"ke","296":"ki",
+"408":"kp","410":"kr","414":"kw","417":"kg","418":"la","428":"lv","422":"lb","426":"ls","430":"lr","434":"ly",
+"438":"li","440":"lt","442":"lu","450":"mg","454":"mw","458":"my","462":"mv","466":"ml","470":"mt","584":"mh",
+"478":"mr","480":"mu","484":"mx","583":"fm","498":"md","492":"mc","496":"mn","499":"me","504":"ma","508":"mz",
+"104":"mm","516":"na","520":"nr","524":"np","528":"nl","554":"nz","558":"ni","562":"ne","566":"ng","807":"mk",
+"578":"no","512":"om","586":"pk","585":"pw","591":"pa","598":"pg","600":"py","604":"pe","608":"ph","616":"pl",
+"620":"pt","634":"qa","642":"ro","643":"ru","646":"rw","659":"kn","662":"lc","670":"vc","882":"ws","674":"sm",
+"678":"st","682":"sa","686":"sn","688":"rs","690":"sc","694":"sl","702":"sg","703":"sk","705":"si","090":"sb",
+"706":"so","710":"za","728":"ss","724":"es","144":"lk","729":"sd","740":"sr","752":"se","756":"ch","760":"sy",
+"158":"tw","762":"tj","834":"tz","764":"th","626":"tl","768":"tg","776":"to","780":"tt","788":"tn","792":"tr",
+"795":"tm","798":"tv","800":"ug","804":"ua","784":"ae","826":"gb","840":"us","858":"uy","860":"uz","548":"vu",
+"862":"ve","704":"vn","887":"ye","894":"zm","716":"zw","275":"ps","344":"hk","336":"va"
 };
+
+const COUNTRY_NAME_TO_ALPHA2={
+"afghanistan":"af","albania":"al","algeria":"dz","andorra":"ad","angola":"ao","antigua and barbuda":"ag",
+"argentina":"ar","armenia":"am","australia":"au","austria":"at","azerbaijan":"az","bahamas":"bs",
+"bahrain":"bh","bangladesh":"bd","barbados":"bb","belarus":"by","belgium":"be","belize":"bz",
+"benin":"bj","bhutan":"bt","bolivia":"bo","bosnia and herzegovina":"ba","botswana":"bw","brazil":"br",
+"brunei":"bn","bulgaria":"bg","burkina faso":"bf","burundi":"bi","cabo verde":"cv","cambodia":"kh",
+"cameroon":"cm","canada":"ca","central african republic":"cf","chad":"td","chile":"cl","china":"cn",
+"colombia":"co","comoros":"km","congo":"cg","democratic republic of the congo":"cd","costa rica":"cr",
+"ivory coast":"ci","croatia":"hr","cuba":"cu","cyprus":"cy","czechia":"cz","denmark":"dk","djibouti":"dj",
+"dominica":"dm","dominican republic":"do","ecuador":"ec","egypt":"eg","el salvador":"sv",
+"equatorial guinea":"gq","eritrea":"er","estonia":"ee","eswatini":"sz","ethiopia":"et","fiji":"fj",
+"finland":"fi","france":"fr","gabon":"ga","gambia":"gm","georgia":"ge","germany":"de","ghana":"gh",
+"greece":"gr","greenland":"gl","grenada":"gd","guatemala":"gt","guinea":"gn","guinea-bissau":"gw","guyana":"gy",
+"haiti":"ht","honduras":"hn","hong kong":"hk","hungary":"hu","iceland":"is","india":"in","indonesia":"id",
+"iran":"ir","iraq":"iq","ireland":"ie","israel":"il","italy":"it","jamaica":"jm","japan":"jp","jordan":"jo",
+"kazakhstan":"kz","kenya":"ke","kiribati":"ki","kosovo":"rs","kuwait":"kw","kyrgyzstan":"kg","laos":"la",
+"latvia":"lv","lebanon":"lb","lesotho":"ls","liberia":"lr","libya":"ly","liechtenstein":"li","lithuania":"lt",
+"luxembourg":"lu","madagascar":"mg","malawi":"mw","malaysia":"my","maldives":"mv","mali":"ml","malta":"mt",
+"marshall islands":"mh","mauritania":"mr","mauritius":"mu","mexico":"mx","micronesia":"fm","moldova":"md",
+"monaco":"mc","mongolia":"mn","montenegro":"me","morocco":"ma","mozambique":"mz","myanmar":"mm",
+"namibia":"na","nauru":"nr","nepal":"np","netherlands":"nl","new zealand":"nz","nicaragua":"ni",
+"niger":"ne","nigeria":"ng","north korea":"kp","north macedonia":"mk","norway":"no","oman":"om",
+"pakistan":"pk","palau":"pw","palestine":"ps","panama":"pa","papua new guinea":"pg","paraguay":"py",
+"peru":"pe","philippines":"ph","poland":"pl","portugal":"pt","qatar":"qa","romania":"ro","russia":"ru",
+"rwanda":"rw","saint kitts and nevis":"kn","saint lucia":"lc","saint vincent and the grenadines":"vc",
+"samoa":"ws","san marino":"sm","sao tome and principe":"st","saudi arabia":"sa","senegal":"sn","serbia":"rs",
+"seychelles":"sc","sierra leone":"sl","singapore":"sg","slovakia":"sk","slovenia":"si","solomon islands":"sb",
+"somalia":"so","south africa":"za","south korea":"kr","south sudan":"ss","spain":"es","sri lanka":"lk",
+"sudan":"sd","suriname":"sr","sweden":"se","switzerland":"ch","syria":"sy","taiwan":"tw","tajikistan":"tj",
+"tanzania":"tz","thailand":"th","timor-leste":"tl","togo":"tg","tonga":"to","trinidad and tobago":"tt",
+"tunisia":"tn","turkey":"tr","turkmenistan":"tm","tuvalu":"tv","uganda":"ug","ukraine":"ua",
+"united arab emirates":"ae","united kingdom":"gb","united states":"us","uruguay":"uy","uzbekistan":"uz",
+"vanuatu":"vu","vatican city":"va","venezuela":"ve","vietnam":"vn","yemen":"ye","zambia":"zm","zimbabwe":"zw"
+};
+
+function getAlpha2ForCountry(countryName,feature){
+if(feature&&feature.id!=null){
+const numId=String(feature.id).padStart(3,'0');
+if(ISO_NUM_TO_ALPHA2[numId])return ISO_NUM_TO_ALPHA2[numId];
+}
+const canonical=resolveCanonicalCountry(countryName);
+const key=normalizeSearchText(canonical);
+return COUNTRY_NAME_TO_ALPHA2[key]||null;
 }
 
-function selectedGlobeFeature(){
-return globeFeatures.find(f=>{
-const match=countryFromFeature(f);
-return match&&normalizeCountryName(match.name)===normalizeCountryName(selectedCountry);
+function extractFirstValidCoord(geojson){
+if(!geojson||!Array.isArray(geojson.features))return null;
+for(const f of geojson.features){
+if(!f.geometry||!f.geometry.coordinates)continue;
+let c=f.geometry.coordinates;
+while(Array.isArray(c)&&Array.isArray(c[0]))c=c[0];
+if(Array.isArray(c)&&c.length>=2&&typeof c[0]==='number')return c;
+}
+return null;
+}
+
+function normalizeGeoJSONWinding(features){
+if(typeof d3==='undefined'||!Array.isArray(features))return features;
+return features.map(f=>{
+if(!f||!f.geometry)return f;
+const gType=f.geometry.type;
+if(gType!=='Polygon'&&gType!=='MultiPolygon')return f;
+try{
+const area=d3.geoArea(f);
+if(!Number.isFinite(area)||area<=Math.PI*2)return f;
+const clone=JSON.parse(JSON.stringify(f));
+if(gType==='Polygon'){
+clone.geometry.coordinates=clone.geometry.coordinates.map(ring=>ring.slice().reverse());
+}else if(gType==='MultiPolygon'){
+clone.geometry.coordinates=clone.geometry.coordinates.map(poly=>
+poly.map(ring=>ring.slice().reverse())
+);
+}
+return clone;
+}catch(e){
+return f;
+}
+}).filter(f=>{
+if(!f||!f.geometry)return false;
+if(f.geometry.type!=='Polygon'&&f.geometry.type!=='MultiPolygon')return false;
+try{
+const area=d3.geoArea(f);
+return Number.isFinite(area)&&area>0&&area<Math.PI*2;
+}catch(e){
+return false;
+}
 });
 }
 
-function makeCountryLabel(d){
-const label=document.createElement('div');
-label.className='globe-country-label';
-label.textContent=d.name.toUpperCase();
-label.setAttribute('aria-label','Selected country: '+d.name);
-return label;
+function updateSelectionNameTags(){
+const hud=$('globeSelectionHud');
+const countryTagEl=$('hudCountryName');
+const stateRowEl=$('hudStateRow');
+const stateTagEl=$('hudStateName');
+
+if(!hud||!countryTagEl||!stateRowEl||!stateTagEl)return;
+
+if(!selectedCountry||selectedCountry==='Global'){
+hud.classList.remove('show');
+stateRowEl.classList.remove('show');
+countryTagEl.textContent='';
+stateTagEl.textContent='';
+return;
 }
 
-function updateGlobeSelection(){
-if(!globeInstance||!globeFeatures.length)return;
+countryTagEl.textContent=selectedCountry;
+hud.classList.add('show');
 
-const feature=selectedGlobeFeature();
+if(selectedState){
+stateTagEl.textContent=selectedState;
+stateRowEl.classList.add('show');
+}else{
+stateTagEl.textContent='';
+stateRowEl.classList.remove('show');
+}
+}
 
-const isSelected=f=>{
+function updateStateDrawerUI(){
+const drawer=$('stateDrawer');
+const titleEl=$('stateDrawerTitle');
+const hintEl=$('stateDrawerHint');
+const sel=$('stateSelect');
+const stateLine=$('selectedStateLine');
+const stateVal=$('selectedStateValue');
+
+updateSelectionNameTags();
+
+if(!drawer||!sel)return;
+
+if(!selectedCountry||selectedCountry==='Global'){
+drawer.classList.remove('show','open');
+drawer.querySelector('.state-drawer-toggle')?.setAttribute('aria-expanded','false');
+if(stateLine)stateLine.classList.add('hide');
+return;
+}
+
+drawer.classList.add('show');
+drawer.classList.add('open');
+drawer.querySelector('.state-drawer-toggle')?.setAttribute('aria-expanded','true');
+
+const subdivisions=getStatesForCountry(selectedCountry);
+const geoCount=subdivisions.filter(s=>Boolean(s.feature)).length;
+
+titleEl.textContent=`States / Provinces (${subdivisions.length})`;
+
+sel.innerHTML='<option value="">All states / provinces</option>';
+subdivisions.forEach(item=>{
+const opt=document.createElement('option');
+opt.value=item.name;
+opt.textContent=item.name;
+sel.appendChild(opt);
+});
+
+if(selectedState&&subdivisions.some(item=>normalizeSearchText(item.name)===normalizeSearchText(selectedState))){
+const exact=subdivisions.find(item=>normalizeSearchText(item.name)===normalizeSearchText(selectedState));
+sel.value=exact.name;
+}else{
+sel.value='';
+}
+
+if(stateDataLoading&&!geoCount){
+hintEl.textContent=`Loading state & province boundaries for ${selectedCountry}…`;
+}else if(!subdivisions.length){
+hintEl.textContent='No state or province subdivisions listed for this territory.';
+}else if(geoCount>0){
+hintEl.textContent=`${subdivisions.length} subdivisions available. Click a state directly on the globe or select below:`;
+}else{
+hintEl.textContent=`${subdivisions.length} administrative subdivisions available below to filter directory entries.`;
+}
+
+if(selectedState){
+stateLine.classList.remove('hide');
+stateVal.textContent=selectedState;
+}else{
+stateLine.classList.add('hide');
+stateVal.textContent='None';
+}
+}
+
+async function loadStatesForSelectedCountry(countryName,feature){
+if(!countryName||countryName==='Global'){
+activeStateFeatures=[];
+updateStateDrawerUI();
+if(globeController)globeController.render();
+return;
+}
+
+const canonical=resolveCanonicalCountry(countryName);
+const alpha2=getAlpha2ForCountry(canonical,feature);
+
+if(!alpha2){
+activeStateFeatures=[];
+updateStateDrawerUI();
+if(globeController)globeController.render();
+return;
+}
+
+if(stateBoundaryCache.has(alpha2)){
+activeStateFeatures=stateBoundaryCache.get(alpha2);
+updateStateDrawerUI();
+if(globeController)globeController.render();
+return;
+}
+
+activeStateFeatures=[];
+stateDataLoading=true;
+updateStateDrawerUI();
+if(globeController)globeController.render();
+
+const topoUrls=[
+`https://cdn.jsdelivr.net/npm/@highcharts/map-collection@2.3.3/countries/${alpha2}/${alpha2}-all.topo.json`,
+`https://code.highcharts.com/mapdata/countries/${alpha2}/${alpha2}-all.topo.json`
+];
+
+let loaded=[];
+for(const url of topoUrls){
+try{
+const resp=await fetch(url);
+if(!resp.ok)continue;
+const topo=await resp.json();
+const objectKey=topo&&topo.objects?Object.keys(topo.objects)[0]:null;
+if(!objectKey||typeof topojson==='undefined')continue;
+const geo=topojson.feature(topo,topo.objects[objectKey]);
+const firstCoord=extractFirstValidCoord(geo);
+if(firstCoord&&Math.abs(firstCoord[0])<=180&&Math.abs(firstCoord[1])<=90){
+const rawFeatures=(geo.features||[]).filter(f=>f.geometry&&f.properties&&(f.properties.name||f.properties['hc-key']));
+loaded=normalizeGeoJSONWinding(rawFeatures);
+break;
+}
+}catch(e){}
+}
+
+if(!loaded.length){
+try{
+const geoResp=await fetch(`https://cdn.jsdelivr.net/npm/@highcharts/map-collection@2.3.3/countries/${alpha2}/${alpha2}-all.geo.json`);
+if(geoResp.ok){
+const geo=await geoResp.json();
+const firstCoord=extractFirstValidCoord(geo);
+if(firstCoord&&Math.abs(firstCoord[0])<=180&&Math.abs(firstCoord[1])<=90){
+const rawFeatures=(geo.features||[]).filter(f=>f.geometry&&f.properties&&(f.properties.name||f.properties['hc-key']));
+loaded=normalizeGeoJSONWinding(rawFeatures);
+}
+}
+}catch(e){}
+}
+
+stateBoundaryCache.set(alpha2,loaded);
+stateDataLoading=false;
+
+if(normalizeCountryName(selectedCountry)===normalizeCountryName(canonical)){
+activeStateFeatures=loaded;
+updateStateDrawerUI();
+if(globeController)globeController.render();
+}
+}
+
+function updateGlobeSelection(options={}){
+const {skipCamera=false}=options;
+updateSelectionNameTags();
+if(!globeController)return;
+
+if(!selectedCountry||selectedCountry==='Global'){
+activeStateFeatures=[];
+updateStateDrawerUI();
+globeController.render();
+return;
+}
+
+const canonical=resolveCanonicalCountry(selectedCountry);
+const feature=globeFeatures.find(f=>{
 const match=countryFromFeature(f);
-return Boolean(
-selectedCountry&&
-match&&
-normalizeCountryName(match.name)===
-normalizeCountryName(selectedCountry)
-);
-};
+return match&&normalizeCountryName(match.name)===normalizeCountryName(canonical);
+});
 
-globeInstance
-.polygonCapColor(f=>
-isSelected(f)?'#d7b978':'rgba(29,121,121,0.23)'
-)
-.polygonSideColor(f=>
-isSelected(f)?'#a77c32':'rgba(70,160,150,0.12)'
-)
-.polygonStrokeColor(f=>
-isSelected(f)?'#fff4c9':'rgba(156,203,196,0.55)'
-)
-.polygonAltitude(f=>
-isSelected(f)?0.025:0.008
-)
-.htmlElementsData(feature?[{
-name:selectedCountry,
-...getFeatureCenter(feature)
-}]:[])
-.htmlLat(d=>d.lat)
-.htmlLng(d=>d.lng)
-.htmlAltitude(0.055)
-.htmlElement(makeCountryLabel)
-.htmlTransitionDuration(350);
-
+if(!skipCamera){
 if(feature){
-const center=getFeatureCenter(feature);
-globeInstance.pointOfView({
-lat:center.lat,
-lng:center.lng,
-altitude:1.45
-},900);
+globeController.focusFeature(feature);
+}else if(MICROSTATE_COORDS[canonical]){
+const [lat,lng]=MICROSTATE_COORDS[canonical];
+globeController.focusCoords(lat,lng,3.8);
+}
+}
+
+if(!skipCamera){
+loadStatesForSelectedCountry(canonical,feature);
+}else{
+globeController.render();
 }
 }
 
@@ -1661,6 +2352,7 @@ title:r.title.trim().slice(0,180),
 type:typeof r.type==='string'&&r.type.trim()?r.type.trim():'Art resource',
 country:canonicalCountry,
 region:normalizedRegion,
+state:typeof r.state==='string'?r.state.trim():'',
 city:typeof r.city==='string'?r.city.trim():'',
 category:typeof r.category==='string'?r.category.trim():'',
 description:r.description.trim().slice(0,2000),
@@ -1717,6 +2409,7 @@ function mapSupabaseRow(row){
     type:row.resource_type||'Art resource',
     country:mappedCountry,
     region:mappedRegion,
+    state:row.state||row.region||'',
     city:row.city||'',
     category:mappedCategory,
     description:mappedDesc,
@@ -1772,7 +2465,6 @@ async function fetchAllPublishedResources(client){
       .range(from,to);
 
     if(error){
-      // Fallback if created_at or any optional column differs in schema
       const retry=await client
         .from('resources')
         .select('*')
@@ -2073,6 +2765,7 @@ dirSel.value=hasDirOpt?canonical:'';
 
 function selectRegion(region){
 activeRegion=region;
+selectedState='';
 syncCountryControls('');
 currentPage=1;
 
@@ -2082,32 +2775,54 @@ b.classList.toggle('active',b.dataset.region===region);
 
 $('filterRegion').value=region;
 $('countryInfo').classList.remove('show');
+updateStateDrawerUI();
 
-if(globeInstance){
+if(globeController){
 const coords={
-'Africa':[1,20],
-'Europe':[52,15],
-'Asia':[28,90],
-'North America':[40,-100],
+'Africa':[2,20],
+'Europe':[51,14],
+'Asia':[29,88],
+'North America':[40,-98],
 'Latin America & Caribbean':[-15,-60],
-'Oceania':[-23,145]
+'Oceania':[-24,142]
 };
 const p=coords[region];
-if(p)globeInstance.pointOfView({lat:p[0],lng:p[1],altitude:1.65},900);
+if(p)globeController.focusCoords(p[0],p[1],1.45);
 }
 
 renderResults();
 updateGlobeSelection();
 }
 
+function selectState(stateName,options={}){
+const {skipCamera=false}=options;
+selectedState=String(stateName||'').trim();
+currentPage=1;
+updateStateDrawerUI();
+renderResults();
+if(!skipCamera&&selectedState&&globeController){
+const stObj=getStatesForCountry(selectedCountry).find(s=>normalizeSearchText(s.name)===normalizeSearchText(selectedState));
+if(stObj&&stObj.feature){
+globeController.focusFeature(stObj.feature,true);
+}
+}
+updateGlobeSelection({skipCamera:true});
+}
+
 function selectCountry(name,options={}){
-const {fromGlobe=false,fromDirectory=false,preserveSearch=false}=options;
+const {fromGlobe=false,fromDirectory=false,preserveSearch=false,keepState=false}=options;
 if(!name){
 clearCountrySelection();
 return;
 }
 
 const canonical=resolveCanonicalCountry(name);
+const isSameCountry=normalizeCountryName(canonical)===normalizeCountryName(selectedCountry);
+
+if(!isSameCountry&&!keepState){
+selectedState='';
+}
+
 syncCountryControls(canonical);
 currentPage=1;
 
@@ -2130,8 +2845,9 @@ if(!preserveSearch&&!fromDirectory){
 $('filterSearch').value='';
 }
 
+updateStateDrawerUI();
 renderResults();
-updateGlobeSelection();
+updateGlobeSelection({skipCamera:isSameCountry});
 
 if(!fromGlobe&&!fromDirectory&&canonical!=='Global'){
 $('countryInfo').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -2140,11 +2856,13 @@ $('countryInfo').scrollIntoView({behavior:'smooth',block:'nearest'});
 
 function clearCountrySelection(){
 $('countryInfo').classList.remove('show');
+selectedState='';
 syncCountryControls('');
 $('filterRegion').value='';
 activeRegion='';
 currentPage=1;
 document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('active'));
+updateStateDrawerUI();
 renderResults();
 updateGlobeSelection();
 }
@@ -2161,6 +2879,7 @@ r.title,
 r.type,
 r.country,
 r.region,
+r.state,
 r.city,
 r.category,
 r.description,
@@ -2218,9 +2937,14 @@ $('filterRegion').value='';
 document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('active'));
 }});
 if(ctry)chips.push({key:'Country',val:ctry,clear:()=>{
+selectedState='';
 syncCountryControls('');
 $('countryInfo').classList.remove('show');
+updateStateDrawerUI();
 updateGlobeSelection();
+}});
+if(selectedState)chips.push({key:'State / Prov',val:selectedState,clear:()=>{
+selectState('',{skipCamera:true});
 }});
 if(cat)chips.push({key:'Category',val:cat,clear:()=>{
 activeCategory='';
@@ -2339,10 +3063,14 @@ const matchesRegion=!reg
   ?true
   :(r.region===reg||r.region==='Global');
 
+const matchesState=!selectedState
+  ?true
+  :(rCountryNorm==='global'||recordMatches(r,selectedState));
+
 const matchesCategory=!cat||r.category===cat;
 const matchesType=!typ||r.type.toLowerCase()===typ.toLowerCase();
 
-return matchesCountry&&matchesRegion&&matchesCategory&&matchesType&&recordMatches(r,q);
+return matchesCountry&&matchesRegion&&matchesState&&matchesCategory&&matchesType&&recordMatches(r,q);
 });
 
 const sorted=sortRecords(filtered,sortMode);
@@ -2389,6 +3117,7 @@ const badgeText=isVerified?'✓ WAA Verified':'Pending Review';
 
 const locationParts=[];
 if(r.city)locationParts.push(r.city);
+if(r.state&&r.state!==r.region&&r.state!==r.city)locationParts.push(r.state);
 if(r.country)locationParts.push(r.country);
 let locationLabel=locationParts.join(', ')||'Global';
 if(r.region&&r.region!=='Global'&&r.region!==r.country){
@@ -2470,6 +3199,7 @@ renderPagination(totalItems,totalPages);
 function runSearch(){
 const q=$('globalSearch').value.trim();
 
+selectedState='';
 syncCountryControls('');
 activeRegion='';
 activeCategory='';
@@ -2480,6 +3210,7 @@ $('filterRegion').value='';
 $('filterCategory').value='';
 $('filterType').value='';
 document.querySelectorAll('.region-btn,.category').forEach(b=>b.classList.remove('active'));
+updateStateDrawerUI();
 
 const country=allCountries.find(c=>
 normalizeCountryName(c.name)===normalizeCountryName(q)
@@ -2536,7 +3267,6 @@ const map={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
 return map[file?.type]||'';
 }
 
-/* Submit a public resource contribution to WAA's private moderation queue */
 $('entryForm').addEventListener('submit',async e=>{
 e.preventDefault();
 clearSubmitFeedback();
@@ -2743,6 +3473,19 @@ $('filterCountry').addEventListener('change',e=>{
 selectCountry(e.target.value,{fromDirectory:true,preserveSearch:true});
 });
 
+$('stateDrawerToggle').addEventListener('click',()=>{
+const drawer=$('stateDrawer');
+const isOpen=drawer.classList.toggle('open');
+$('stateDrawerToggle').setAttribute('aria-expanded',String(isOpen));
+});
+
+$('stateSelect').addEventListener('change',e=>{
+selectState(e.target.value,{skipCamera:false});
+});
+
+$('hudClearCountry')?.addEventListener('click',clearCountrySelection);
+$('hudClearState')?.addEventListener('click',()=>selectState('',{skipCamera:true}));
+
 $('countrySearch').addEventListener('click',()=>{
 if(selectedCountry){
 syncCountryControls(selectedCountry);
@@ -2758,12 +3501,14 @@ $('clearCountry').addEventListener('click',clearCountrySelection);
 $('filterRegion').addEventListener('change',()=>{
 const reg=$('filterRegion').value;
 activeRegion=reg;
+selectedState='';
 syncCountryControls('');
 $('countryInfo').classList.remove('show');
 document.querySelectorAll('.region-btn').forEach(b=>{
 b.classList.toggle('active',b.dataset.region===reg);
 });
 currentPage=1;
+updateStateDrawerUI();
 renderResults();
 updateGlobeSelection();
 });
@@ -2793,6 +3538,7 @@ $('filterRegion').value='';
 $('filterCategory').value='';
 $('filterType').value='';
 $('filterSort').value='featured';
+selectedState='';
 syncCountryControls('');
 activeRegion='';
 activeCategory='';
@@ -2800,6 +3546,7 @@ currentPage=1;
 $('countryInfo').classList.remove('show');
 document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('active'));
 document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+updateStateDrawerUI();
 renderResults();
 updateGlobeSelection();
 });
@@ -2828,101 +3575,714 @@ document.head.appendChild(sbScript);
 }
 init();
 
-/* Interactive globe */
-const globeScript=document.createElement('script');
-globeScript.src='https://unpkg.com/globe.gl';
+function loadExternalScript(src){
+return new Promise((resolve,reject)=>{
+const s=document.createElement('script');
+s.src=src;
+s.onload=resolve;
+s.onerror=reject;
+document.head.appendChild(s);
+});
+}
 
-globeScript.onload=()=>{
-if(typeof Globe==='undefined')return;
+async function initWaaEarthGlobe(){
+const fallbackEl=$('globeFallback');
+const stageEl=$('globeStage');
+const canvas=$('globeCanvas');
+const tooltip=$('globeTooltip');
+if(!canvas||!stageEl)return;
 
 try{
-const el=$('globe');
+await loadExternalScript('https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js');
+await loadExternalScript('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js');
 
-globeInstance=Globe()(el)
-.globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-.bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
-.backgroundColor('rgba(0,0,0,0)')
-.showAtmosphere(true)
-.atmosphereColor('#58bdb5')
-.atmosphereAltitude(0.17);
+const ctx=canvas.getContext('2d',{alpha:true});
 
-globeInstance.controls().autoRotate=true;
-globeInstance.controls().autoRotateSpeed=0.35;
-globeInstance.controls().enableZoom=true;
+const WAA_LAND_SHADES=[
+'#0e4352',
+'#114c5c',
+'#0c3b49',
+'#145566',
+'#0f4756',
+'#125060'
+];
 
-globeInstance.pointOfView({lat:18,lng:5,altitude:2.25});
-globeInstance.width(el.clientWidth).height(el.clientHeight);
+const STARS=Array.from({length:75},(_,i)=>({
+x:((i*73+19)%100)/100,
+y:((i*41+37)%100)/100,
+r:(i%3===0)?1.15:0.7,
+a:0.16+((i*17)%30)/100
+}));
 
-window.addEventListener('resize',()=>{
-if(globeInstance)globeInstance.width(el.clientWidth).height(el.clientHeight);
-});
+let width=stageEl.clientWidth||600;
+let height=stageEl.clientHeight||468;
+let baseRadius=Math.min(width,height)*0.43;
 
-fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
-.then(r=>{
-if(!r.ok)throw Error('Map data unavailable');
-return r.json();
-})
-.then(data=>{
-globeFeatures=data.features||[];
-window.__waaFeatures=globeFeatures;
+const projection=d3.geoOrthographic()
+.scale(baseRadius)
+.translate([width/2,height/2])
+.rotate([-16,-12,0])
+.clipAngle(90)
+.precision(0.35);
 
-globeInstance
-.polygonsData(globeFeatures)
-.polygonCapColor(f=>{
-const match=countryFromFeature(f);
-return selectedCountry&&match&&
-normalizeCountryName(match.name)===normalizeCountryName(selectedCountry)
-?'#d7b978':'rgba(29,121,121,0.23)';
-})
-.polygonSideColor(()=>'rgba(70,160,150,0.12)')
-.polygonStrokeColor(f=>{
-const match=countryFromFeature(f);
-return selectedCountry&&match&&
-normalizeCountryName(match.name)===normalizeCountryName(selectedCountry)
-?'#fff4c9':'rgba(156,203,196,0.55)';
-})
-.polygonAltitude(f=>{
-const match=countryFromFeature(f);
-return selectedCountry&&match&&
-normalizeCountryName(match.name)===normalizeCountryName(selectedCountry)
-?0.025:0.008;
-})
-.onPolygonClick(f=>{
-const match=countryFromFeature(f);
-const name=match?.name||
-f.properties?.ADMIN||
-f.properties?.NAME||
-f.properties?.name;
+const pathGenerator=d3.geoPath(projection,ctx);
+const graticule=d3.geoGraticule10();
 
-if(name)selectCountry(name,{fromGlobe:true});
-})
-.onPolygonHover(f=>{
-el.style.cursor=f?'pointer':'grab';
-});
+let countryShadeMap=[];
+let hoveredCountry=null;
+let hoveredState=null;
+let hoveredMicrostate=null;
+let autoRotate=true;
+let isDragging=false;
+let isPinching=false;
+let dragMoved=false;
+let velocityLng=0;
+let velocityLat=0;
+let lastFrameTime=performance.now();
+let renderQueued=false;
 
-updateGlobeSelection();
-$('globeFallback').classList.add('hide');
-
-})
-.catch(error=>{
-console.warn('WAA globe map data error:',error);
-$('globeFallback').querySelector('p').textContent=
-'The map boundary service could not be reached. Use the country selector and continent buttons to explore.';
-});
-
-}catch(e){
-console.warn('WAA globe initialisation error:',e);
-$('globeFallback').querySelector('p').textContent=
-'The globe could not start in this browser. Country and continent navigation remain available.';
+function scheduleRender(){
+if(!renderQueued){
+renderQueued=true;
+requestAnimationFrame(renderGlobe);
 }
+}
+
+function resizeGlobeCanvas(){
+const dpr=Math.min(window.devicePixelRatio||1,2);
+const nextW=stageEl.clientWidth||600;
+const nextH=stageEl.clientHeight||468;
+const scaleRatio=baseRadius>0?(projection.scale()/baseRadius):1;
+width=nextW;
+height=nextH;
+baseRadius=Math.min(width,height)*0.43;
+canvas.width=width*dpr;
+canvas.height=height*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+projection.translate([width/2,height/2]).scale(baseRadius*scaleRatio);
+scheduleRender();
+}
+
+window.addEventListener('resize',resizeGlobeCanvas);
+resizeGlobeCanvas();
+
+function isCountryFeatureSelected(f){
+if(!selectedCountry||selectedCountry==='Global')return false;
+const m=countryFromFeature(f);
+const fName=m?m.name:(f.properties?.name||f.properties?.ADMIN||'');
+return normalizeCountryName(fName)===normalizeCountryName(selectedCountry);
+}
+
+function isStateFeatureSelected(st){
+if(!selectedState)return false;
+const sName=stateDisplayName(st);
+return normalizeSearchText(sName)===normalizeSearchText(selectedState);
+}
+
+function isPointVisibleOnFrontHemisphere(lng,lat){
+const rot=projection.rotate();
+const centerLng=-rot[0];
+const centerLat=-rot[1];
+return d3.geoDistance([lng,lat],[centerLng,centerLat])<=(Math.PI/2-0.02);
+}
+
+function findMicrostateAtScreen(sx,sy){
+for(const [name,[lat,lng]] of Object.entries(MICROSTATE_COORDS)){
+if(!isPointVisibleOnFrontHemisphere(lng,lat))continue;
+const pt=projection([lng,lat]);
+if(!pt)continue;
+const dx=sx-pt[0];
+const dy=sy-pt[1];
+if(dx*dx+dy*dy<=81)return name;
+}
+return null;
+}
+
+function renderGlobe(){
+renderQueued=false;
+ctx.clearRect(0,0,width,height);
+
+const [cx,cy]=projection.translate();
+const r=projection.scale();
+
+for(let i=0;i<STARS.length;i++){
+const st=STARS[i];
+const sx=st.x*width;
+const sy=st.y*height;
+const dx=sx-cx;
+const dy=sy-cy;
+if(dx*dx+dy*dy>(r*1.04)*(r*1.04)){
+ctx.fillStyle=`rgba(186, 230, 253, ${st.a})`;
+ctx.beginPath();
+ctx.arc(sx,sy,st.r,0,2*Math.PI);
+ctx.fill();
+}
+}
+
+const halo=ctx.createRadialGradient(cx,cy,r*0.92,cx,cy,r*1.16);
+halo.addColorStop(0,'rgba(45, 212, 191, 0.30)');
+halo.addColorStop(0.55,'rgba(14, 116, 144, 0.13)');
+halo.addColorStop(1,'rgba(3, 16, 28, 0)');
+ctx.fillStyle=halo;
+ctx.beginPath();
+ctx.arc(cx,cy,r*1.16,0,2*Math.PI);
+ctx.fill();
+
+const oceanGrad=ctx.createRadialGradient(
+cx-r*0.32,
+cy-r*0.32,
+r*0.06,
+cx,
+cy,
+r
+);
+oceanGrad.addColorStop(0,'#0e4860');
+oceanGrad.addColorStop(0.48,'#072638');
+oceanGrad.addColorStop(0.88,'#041826');
+oceanGrad.addColorStop(1,'#03101c');
+ctx.fillStyle=oceanGrad;
+ctx.beginPath();
+pathGenerator({type:'Sphere'});
+ctx.fill();
+
+ctx.strokeStyle='rgba(94, 234, 212, 0.08)';
+ctx.lineWidth=0.65;
+ctx.beginPath();
+pathGenerator(graticule);
+ctx.stroke();
+
+for(let i=0;i<globeFeatures.length;i++){
+const f=globeFeatures[i];
+const isSel=isCountryFeatureSelected(f);
+const isHov=hoveredCountry===f;
+ctx.beginPath();
+pathGenerator(f);
+if(isSel){
+ctx.fillStyle='#166573';
+}else if(isHov){
+ctx.fillStyle='#196778';
+}else{
+ctx.fillStyle=countryShadeMap[i]||'#0f4554';
+}
+ctx.fill();
+}
+
+if(countryBordersMesh){
+ctx.strokeStyle='rgba(94, 234, 212, 0.36)';
+ctx.lineWidth=0.75;
+ctx.beginPath();
+pathGenerator(countryBordersMesh);
+ctx.stroke();
+}
+
+if(activeStateFeatures.length>0){
+for(let i=0;i<activeStateFeatures.length;i++){
+const st=activeStateFeatures[i];
+const isStSel=isStateFeatureSelected(st);
+const isStHov=hoveredState===st;
+ctx.beginPath();
+pathGenerator(st);
+if(isStSel){
+ctx.fillStyle='rgba(215, 185, 120, 0.24)';
+ctx.fill();
+}else if(isStHov){
+ctx.fillStyle='rgba(94, 234, 212, 0.14)';
+ctx.fill();
+}
+ctx.strokeStyle=isStSel
+?'#ffe5a8'
+:(isStHov?'#5eead4':'rgba(153, 246, 228, 0.34)');
+ctx.lineWidth=isStSel?1.5:(isStHov?1.15:0.65);
+ctx.stroke();
+}
+}
+
+const selectedFeature=selectedCountry?globeFeatures.find(isCountryFeatureSelected):null;
+if(selectedFeature){
+ctx.strokeStyle='#2dd4bf';
+ctx.lineWidth=1.65;
+ctx.beginPath();
+pathGenerator(selectedFeature);
+ctx.stroke();
+}
+
+for(const [mName,[mLat,mLng]] of Object.entries(MICROSTATE_COORDS)){
+if(!isPointVisibleOnFrontHemisphere(mLng,mLat))continue;
+const pt=projection([mLng,mLat]);
+if(!pt)continue;
+const isMSel=normalizeCountryName(mName)===normalizeCountryName(selectedCountry);
+const isMHov=hoveredMicrostate===mName;
+ctx.beginPath();
+ctx.arc(pt[0],pt[1],isMSel?4.2:(isMHov?3.5:2.3),0,2*Math.PI);
+ctx.fillStyle=isMSel?'#ffe5a8':(isMHov?'#5eead4':'rgba(215, 185, 120, 0.82)');
+ctx.fill();
+ctx.strokeStyle='#03101c';
+ctx.lineWidth=0.9;
+ctx.stroke();
+}
+
+const rimGrad=ctx.createRadialGradient(
+cx-r*0.35,
+cy-r*0.35,
+r*0.1,
+cx,
+cy,
+r
+);
+rimGrad.addColorStop(0,'rgba(153, 246, 228, 0.08)');
+rimGrad.addColorStop(0.75,'rgba(14, 72, 96, 0)');
+rimGrad.addColorStop(1,'rgba(45, 212, 191, 0.22)');
+ctx.fillStyle=rimGrad;
+ctx.beginPath();
+pathGenerator({type:'Sphere'});
+ctx.fill();
+
+ctx.strokeStyle='rgba(94, 234, 212, 0.45)';
+ctx.lineWidth=1.2;
+ctx.beginPath();
+pathGenerator({type:'Sphere'});
+ctx.stroke();
+}
+
+function animateGlobe(now){
+const dt=Math.min(50,now-lastFrameTime);
+lastFrameTime=now;
+let needsDraw=false;
+
+if(!isDragging&&!isPinching&&(Math.abs(velocityLng)>0.002||Math.abs(velocityLat)>0.002)){
+const rot=projection.rotate();
+projection.rotate([
+rot[0]+velocityLng,
+Math.max(-85,Math.min(85,rot[1]+velocityLat)),
+rot[2]
+]);
+velocityLng*=0.91;
+velocityLat*=0.91;
+needsDraw=true;
+}else if(autoRotate&&!isDragging&&!isPinching&&!selectedCountry&&!activeRegion){
+const rot=projection.rotate();
+projection.rotate([rot[0]+dt*0.0065,rot[1],rot[2]]);
+needsDraw=true;
+}
+
+if(needsDraw)scheduleRender();
+requestAnimationFrame(animateGlobe);
+}
+
+function computeZoomMultiplier(feature){
+const area=d3.geoArea(feature);
+if(!Number.isFinite(area)||area<=0||area>Math.PI*2)return 2.0;
+if(area>0.25)return 1.35;
+if(area>0.08)return 1.75;
+if(area>0.02)return 2.25;
+if(area>0.006)return 2.9;
+if(area>0.001)return 3.7;
+return 4.5;
+}
+
+const d3Canvas=d3.select(canvas);
+
+// Wheel zoom via d3.zoom (touch gestures handled directly below without D3 pointer conflicts)
+const zoomBehavior=d3.zoom()
+.scaleExtent([0.8,7.5])
+.filter(event=>event.type==='wheel')
+.on('zoom',event=>{
+projection.scale(baseRadius*event.transform.k);
+scheduleRender();
+});
+
+d3Canvas.call(zoomBehavior);
+
+function applyScaleMultiplier(nextMult){
+const clamped=Math.max(0.8,Math.min(7.5,nextMult));
+projection.scale(baseRadius*clamped);
+d3Canvas.property('__zoom',d3.zoomIdentity.scale(clamped));
+scheduleRender();
+}
+
+// Unified single-finger drag rotation + two-finger pinch zoom on touch/pointer
+let activeTouchCount=0;
+let lastSingleX=0;
+let lastSingleY=0;
+let pinchStartDist=0;
+let pinchStartScaleMult=1;
+
+function getTouchDistance(touches){
+return Math.hypot(
+touches[0].clientX-touches[1].clientX,
+touches[0].clientY-touches[1].clientY
+);
+}
+
+canvas.addEventListener('touchstart',e=>{
+activeTouchCount=e.touches.length;
+if(activeTouchCount>=2){
+isPinching=true;
+isDragging=false;
+dragMoved=true;
+velocityLng=0;
+velocityLat=0;
+pinchStartDist=getTouchDistance(e.touches);
+pinchStartScaleMult=projection.scale()/baseRadius;
+}else if(activeTouchCount===1){
+isPinching=false;
+pinchStartDist=0;
+isDragging=true;
+dragMoved=false;
+velocityLng=0;
+velocityLat=0;
+lastSingleX=e.touches[0].clientX;
+lastSingleY=e.touches[0].clientY;
+}
+},{passive:true});
+
+canvas.addEventListener('touchmove',e=>{
+activeTouchCount=e.touches.length;
+if(activeTouchCount>=2){
+isPinching=true;
+isDragging=false;
+dragMoved=true;
+if(pinchStartDist<=0){
+pinchStartDist=getTouchDistance(e.touches);
+pinchStartScaleMult=projection.scale()/baseRadius;
+return;
+}
+const dist=getTouchDistance(e.touches);
+if(dist>0){
+applyScaleMultiplier(pinchStartScaleMult*(dist/pinchStartDist));
+}
+return;
+}
+
+if(activeTouchCount===1&&!isPinching&&isDragging){
+const cx=e.touches[0].clientX;
+const cy=e.touches[0].clientY;
+const dx=cx-lastSingleX;
+const dy=cy-lastSingleY;
+lastSingleX=cx;
+lastSingleY=cy;
+if(Math.abs(dx)>1.5||Math.abs(dy)>1.5)dragMoved=true;
+const rot=projection.rotate();
+const sensitivity=72/projection.scale();
+const dLng=dx*sensitivity;
+const dLat=-dy*sensitivity;
+velocityLng=dLng*0.45;
+velocityLat=dLat*0.45;
+projection.rotate([
+rot[0]+dLng,
+Math.max(-85,Math.min(85,rot[1]+dLat)),
+rot[2]
+]);
+scheduleRender();
+}
+},{passive:true});
+
+canvas.addEventListener('touchend',e=>{
+activeTouchCount=e.touches.length;
+if(activeTouchCount>=2){
+pinchStartDist=getTouchDistance(e.touches);
+pinchStartScaleMult=projection.scale()/baseRadius;
+}else{
+isPinching=false;
+pinchStartDist=0;
+if(activeTouchCount===1){
+isDragging=true;
+lastSingleX=e.touches[0].clientX;
+lastSingleY=e.touches[0].clientY;
+}else{
+isDragging=false;
+}
+}
+},{passive:true});
+
+canvas.addEventListener('touchcancel',()=>{
+activeTouchCount=0;
+isPinching=false;
+isDragging=false;
+pinchStartDist=0;
+},{passive:true});
+
+// Mouse drag rotation for desktop
+let isMouseDragging=false;
+let lastMouseX=0;
+let lastMouseY=0;
+
+canvas.addEventListener('mousedown',e=>{
+if(e.button!==0)return;
+isMouseDragging=true;
+isDragging=true;
+dragMoved=false;
+velocityLng=0;
+velocityLat=0;
+lastMouseX=e.clientX;
+lastMouseY=e.clientY;
+});
+
+window.addEventListener('mousemove',e=>{
+if(!isMouseDragging)return;
+const dx=e.clientX-lastMouseX;
+const dy=e.clientY-lastMouseY;
+lastMouseX=e.clientX;
+lastMouseY=e.clientY;
+if(Math.abs(dx)>1.5||Math.abs(dy)>1.5)dragMoved=true;
+const rot=projection.rotate();
+const sensitivity=72/projection.scale();
+const dLng=dx*sensitivity;
+const dLat=-dy*sensitivity;
+velocityLng=dLng*0.45;
+velocityLat=dLat*0.45;
+projection.rotate([
+rot[0]+dLng,
+Math.max(-85,Math.min(85,rot[1]+dLat)),
+rot[2]
+]);
+scheduleRender();
+});
+
+window.addEventListener('mouseup',()=>{
+if(!isMouseDragging)return;
+isMouseDragging=false;
+isDragging=false;
+});
+
+function focusCoords(lat,lng,zoomMult=1.5){
+if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+velocityLng=0;
+velocityLat=0;
+const targetRotate=[-lng,-lat,0];
+const currentRotate=projection.rotate();
+const currentScale=projection.scale();
+const clampedMult=Math.min(zoomMult,5.0);
+const targetScale=baseRadius*clampedMult;
+const interpRot=d3.interpolate(currentRotate,targetRotate);
+const interpScale=d3.interpolateNumber(currentScale,targetScale);
+const start=performance.now();
+const duration=600;
+
+function step(now){
+const t=Math.min(1,(now-start)/duration);
+const ease=1-Math.pow(1-t,3);
+projection.rotate(interpRot(ease));
+const currMult=interpScale(ease)/baseRadius;
+applyScaleMultiplier(currMult);
+if(t<1){
+requestAnimationFrame(step);
+}
+}
+requestAnimationFrame(step);
+}
+
+function focusFeature(feature,keepMinimumZoom=false){
+if(!feature)return;
+const centroid=d3.geoCentroid(feature);
+if(!centroid||!Number.isFinite(centroid[0])||!Number.isFinite(centroid[1]))return;
+if(Math.abs(centroid[0])>180||Math.abs(centroid[1])>90)return;
+let zoomMult=computeZoomMultiplier(feature);
+if(keepMinimumZoom){
+zoomMult=Math.max(projection.scale()/baseRadius,Math.min(zoomMult,4.0));
+}
+focusCoords(centroid[1],centroid[0],zoomMult);
+}
+
+function screenToLonLat(x,y){
+const [cx,cy]=projection.translate();
+const r=projection.scale();
+const dx=x-cx;
+const dy=y-cy;
+if(dx*dx+dy*dy>r*r)return null;
+return projection.invert([x,y]);
+}
+
+function findFeatureAtPoint(lonLat,list){
+if(!lonLat||!list||!list.length)return null;
+for(let i=0;i<list.length;i++){
+try{
+if(d3.geoContains(list[i],lonLat))return list[i];
+}catch(e){}
+}
+return null;
+}
+
+canvas.addEventListener('pointermove',e=>{
+if(isDragging||isPinching||isMouseDragging){
+tooltip.style.opacity='0';
+return;
+}
+const rect=canvas.getBoundingClientRect();
+const sx=e.clientX-rect.left;
+const sy=e.clientY-rect.top;
+const lonLat=screenToLonLat(sx,sy);
+if(!lonLat){
+if(hoveredCountry||hoveredState||hoveredMicrostate){
+hoveredCountry=null;
+hoveredState=null;
+hoveredMicrostate=null;
+scheduleRender();
+}
+tooltip.style.opacity='0';
+canvas.style.cursor='grab';
+return;
+}
+
+const foundMicro=findMicrostateAtScreen(sx,sy);
+const foundCountry=!foundMicro?findFeatureAtPoint(lonLat,globeFeatures):null;
+
+let foundState=null;
+if(!foundMicro&&activeStateFeatures.length>0&&selectedCountry){
+const hoveredCountryMatch=foundCountry?countryFromFeature(foundCountry):null;
+const hoveredCountryName=hoveredCountryMatch
+  ?hoveredCountryMatch.name
+  :(foundCountry?.properties?.name||foundCountry?.properties?.ADMIN||'');
+const isInsideSelectedCountry=!foundCountry||normalizeCountryName(hoveredCountryName)===normalizeCountryName(selectedCountry);
+if(isInsideSelectedCountry){
+foundState=findFeatureAtPoint(lonLat,activeStateFeatures);
+}
+}
+
+if(foundMicro!==hoveredMicrostate||foundState!==hoveredState||foundCountry!==hoveredCountry){
+hoveredMicrostate=foundMicro;
+hoveredState=foundState;
+hoveredCountry=foundCountry;
+scheduleRender();
+}
+
+if(foundMicro){
+tooltip.innerHTML=`<span class="tt-country">${esc(foundMicro)}</span>`;
+tooltip.style.left=e.clientX+'px';
+tooltip.style.top=e.clientY+'px';
+tooltip.style.opacity='1';
+canvas.style.cursor='pointer';
+}else if(foundState){
+const stName=stateDisplayName(foundState)||'Subdivision';
+tooltip.innerHTML=`<span class="tt-country">${esc(selectedCountry)}</span><span class="tt-state">${esc(stName)}</span>`;
+tooltip.style.left=e.clientX+'px';
+tooltip.style.top=e.clientY+'px';
+tooltip.style.opacity='1';
+canvas.style.cursor='pointer';
+}else if(foundCountry){
+const match=countryFromFeature(foundCountry);
+const cName=match?match.name:(foundCountry.properties?.name||'Country');
+tooltip.innerHTML=`<span class="tt-country">${esc(cName)}</span>`;
+tooltip.style.left=e.clientX+'px';
+tooltip.style.top=e.clientY+'px';
+tooltip.style.opacity='1';
+canvas.style.cursor='pointer';
+}else{
+tooltip.style.opacity='0';
+canvas.style.cursor='grab';
+}
+});
+
+canvas.addEventListener('pointerleave',()=>{
+hoveredCountry=null;
+hoveredState=null;
+hoveredMicrostate=null;
+tooltip.style.opacity='0';
+scheduleRender();
+});
+
+canvas.addEventListener('click',e=>{
+if(dragMoved||isPinching){
+dragMoved=false;
+return;
+}
+const rect=canvas.getBoundingClientRect();
+const sx=e.clientX-rect.left;
+const sy=e.clientY-rect.top;
+const lonLat=screenToLonLat(sx,sy);
+if(!lonLat){
+if(selectedCountry)clearCountrySelection();
+return;
+}
+
+const clickedMicro=findMicrostateAtScreen(sx,sy);
+if(clickedMicro){
+selectCountry(clickedMicro,{fromGlobe:true});
+return;
+}
+
+const clickedCountry=findFeatureAtPoint(lonLat,globeFeatures);
+const clickedMatch=clickedCountry?countryFromFeature(clickedCountry):null;
+const clickedCountryName=clickedMatch?.name||clickedCountry?.properties?.name||'';
+
+if(activeStateFeatures.length>0&&selectedCountry){
+const isInsideSelectedCountry=!clickedCountryName||normalizeCountryName(clickedCountryName)===normalizeCountryName(selectedCountry);
+if(isInsideSelectedCountry){
+const clickedState=findFeatureAtPoint(lonLat,activeStateFeatures);
+if(clickedState){
+const stName=stateDisplayName(clickedState);
+if(stName){
+selectState(stName,{skipCamera:false});
+return;
+}
+}
+}
+}
+
+if(clickedCountry){
+if(clickedCountryName){
+selectCountry(clickedCountryName,{fromGlobe:true});
+}
+}else if(selectedCountry){
+clearCountrySelection();
+}
+});
+
+$('globeZoomIn')?.addEventListener('click',()=>{
+const curr=projection.scale()/baseRadius;
+applyScaleMultiplier(curr*1.35);
+});
+$('globeZoomOut')?.addEventListener('click',()=>{
+const curr=projection.scale()/baseRadius;
+applyScaleMultiplier(curr*0.74);
+});
+$('globeResetView')?.addEventListener('click',()=>{
+clearCountrySelection();
+focusCoords(12,16,1.0);
+});
+const spinBtn=$('globeToggleSpin');
+spinBtn?.addEventListener('click',()=>{
+autoRotate=!autoRotate;
+spinBtn.classList.toggle('active',autoRotate);
+});
+
+let worldTopo;
+try{
+const res50=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');
+if(!res50.ok)throw Error('50m unavailable');
+worldTopo=await res50.json();
+}catch(e){
+const res110=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json');
+worldTopo=await res110.json();
+}
+
+globeFeatures=topojson.feature(worldTopo,worldTopo.objects.countries).features;
+countryShadeMap=globeFeatures.map((_,idx)=>WAA_LAND_SHADES[idx%WAA_LAND_SHADES.length]);
+countryBordersMesh=topojson.mesh(worldTopo,worldTopo.objects.countries,(a,b)=>a!==b);
+
+globeController={
+render:scheduleRender,
+focusFeature,
+focusCoords
 };
 
-globeScript.onerror=()=>{
-$('globeFallback').querySelector('p').textContent=
-'The globe library could not load. Country and continent navigation remain available.';
-};
+if(fallbackEl)fallbackEl.classList.add('hide');
+scheduleRender();
+requestAnimationFrame(animateGlobe);
 
-document.head.appendChild(globeScript);
+if(selectedCountry&&selectedCountry!=='Global'){
+updateGlobeSelection();
+}
+}catch(err){
+console.warn('WAA Earth globe init error:',err);
+if(fallbackEl){
+fallbackEl.querySelector('p').textContent=
+'The map boundary service could not be reached. Use the continent and country selectors alongside it to explore.';
+}
+}
+}
+
+initWaaEarthGlobe();
 
 })();
 </script>
