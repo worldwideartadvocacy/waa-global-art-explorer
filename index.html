@@ -157,6 +157,112 @@ background:rgba(255,255,255,0.2);
 .globe-ctrl-btn:hover{background:#124b56;border-color:#5eead4}
 .globe-ctrl-btn.active{background:#0f3e47;border-color:#2dd4bf;color:#5eead4}
 
+/* Micro-Country Magnified Inset Map Pop-up (Top-Right Corner of Globe) */
+.micro-inset-box{
+position:absolute;
+top:50px;
+right:14px;
+width:248px;
+height:248px;
+z-index:6;
+background:rgba(3, 18, 25, 0.94);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+border:1.5px solid #2dd4bf;
+border-radius:14px;
+box-shadow:0 14px 36px rgba(0,0,0,0.78),0 0 22px rgba(45,212,191,0.22);
+display:none;
+flex-direction:column;
+overflow:hidden;
+pointer-events:auto;
+}
+.micro-inset-box.show{display:flex}
+.micro-inset-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+padding:7px 10px;
+background:rgba(10, 42, 50, 0.92);
+border-bottom:1px solid rgba(94, 234, 212, 0.28);
+font-size:10.5px;
+font-weight:800;
+letter-spacing:.5px;
+color:#ffe5a8;
+text-transform:uppercase;
+flex-shrink:0;
+}
+.micro-inset-title{
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+.micro-inset-actions{
+display:flex;
+align-items:center;
+gap:4px;
+flex-shrink:0;
+}
+.micro-inset-btn{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(94, 234, 212, 0.35);
+color:#99f6e4;
+border-radius:6px;
+width:22px;
+height:22px;
+font-size:12px;
+font-weight:700;
+line-height:1;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:0;
+transition:.15s;
+}
+.micro-inset-btn:hover{
+background:#165b66;
+color:#fff;
+}
+.micro-inset-canvas-wrap{
+position:relative;
+flex:1;
+width:100%;
+height:100%;
+overflow:hidden;
+background:radial-gradient(circle at 50% 50%, #0b3a4b 0%, #041824 100%);
+}
+.micro-inset-canvas-wrap canvas{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+display:block;
+cursor:grab;
+touch-action:none;
+}
+.micro-inset-canvas-wrap canvas:active{cursor:grabbing}
+.micro-inset-hint{
+position:absolute;
+left:6px;
+right:6px;
+bottom:5px;
+text-align:center;
+font-size:9px;
+color:#9ccbc4;
+background:rgba(3, 16, 24, 0.78);
+padding:2px 6px;
+border-radius:6px;
+pointer-events:none;
+}
+@media(max-width:560px){
+.micro-inset-box{
+width:196px;
+height:196px;
+top:44px;
+right:10px;
+}
+}
+
 /* Sleek Floating Glassmorphic Hover Tooltip */
 .globe-tooltip{
 position:fixed;
@@ -734,6 +840,7 @@ header{padding:17px 0}
 <div class="header-right">
 <span class="pill">INDEPENDENT DISCOVERY PORTAL · V1</span>
 <a class="navlink" href="https://worldwideartadvocacy.org/" target="_blank" rel="noopener">Visit WAA ↗</a>
+<a class="navlink" href="https://worldwideartadvocacy.wordpress.com/contact/" target="_blank" rel="noopener">Contact WAA ↗</a>
 </div>
 </header>
 
@@ -789,11 +896,29 @@ header{padding:17px 0}
   </div>
 </div>
 
+<!-- Micro-Country Magnified Inset Map (Top-Right Corner) -->
+<div class="micro-inset-box" id="microInsetBox" aria-label="Magnified micro-country map">
+  <div class="micro-inset-header">
+    <span class="micro-inset-title" id="microInsetTitle">Magnified Map</span>
+    <div class="micro-inset-actions">
+      <button type="button" class="micro-inset-btn" id="microInsetZoomIn" title="Zoom in inset map" aria-label="Zoom in inset map">+</button>
+      <button type="button" class="micro-inset-btn" id="microInsetZoomOut" title="Zoom out inset map" aria-label="Zoom out inset map">&minus;</button>
+      <button type="button" class="micro-inset-btn" id="microInsetReset" title="Reset inset zoom" aria-label="Reset inset zoom">&#8634;</button>
+      <button type="button" class="micro-inset-btn" id="microInsetClose" title="Hide magnified map" aria-label="Hide magnified map">&times;</button>
+    </div>
+  </div>
+  <div class="micro-inset-canvas-wrap" id="microInsetWrap">
+    <canvas id="microInsetCanvas"></canvas>
+    <div class="micro-inset-hint" id="microInsetHint">Pinch or scroll to zoom · Tap state</div>
+  </div>
+</div>
+
 <div class="globe-controls" aria-label="Globe zoom and rotation controls">
 <button type="button" class="globe-ctrl-btn" id="globeZoomIn" title="Zoom In" aria-label="Zoom in">+</button>
 <button type="button" class="globe-ctrl-btn" id="globeZoomOut" title="Zoom Out" aria-label="Zoom out">&minus;</button>
 <button type="button" class="globe-ctrl-btn" id="globeResetView" title="Reset World View" aria-label="Reset world view">&#8962;</button>
 <button type="button" class="globe-ctrl-btn active" id="globeToggleSpin" title="Toggle Auto-Rotation" aria-label="Toggle auto-rotation">&#8635;</button>
+<button type="button" class="globe-ctrl-btn active" id="globeToggleMagnifier" title="Enable/Disable Micro-Country Magnified Map" aria-label="Enable or disable micro-country magnified map">&#128269;</button>
 </div>
 <div class="globe-fallback" id="globeFallback">
 <div class="earth">🌍</div>
@@ -898,7 +1023,7 @@ header{padding:17px 0}
 <a href="https://worldwideartadvocacy.wordpress.com/global-art-hub/" target="_blank" rel="noopener">Explore Global Art Hub ↗</a>
 </div>
 
-<div class="resource-group">
+<div class="resource-group" style="grid-column:1/-1">
 <h3>Explore art by region</h3>
 <p>Discover regional opportunities, artists, cultural resources and creative communities.</p>
 <div class="resource-links">
@@ -908,42 +1033,6 @@ header{padding:17px 0}
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8e-north-american-art-opportunities-artists-culture-resources/" target="_blank" rel="noopener">North America <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8e-latin-american-caribbean-art-opportunities-worldwide-art-advocacy/" target="_blank" rel="noopener">Latin America &amp; Caribbean <span>↗</span></a>
 <a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/%f0%9f%8c%8a-australian-pacific-art-opportunities-artists-culture-resources/" target="_blank" rel="noopener">Australia &amp; Pacific <span>↗</span></a>
-</div>
-</div>
-
-<div class="resource-group">
-<h3>Opportunities &amp; exhibitions</h3>
-<p>Find platforms for exhibiting, developing your practice and connecting with the art world.</p>
-<div class="resource-links">
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-artist-open-calls-competitions/" target="_blank" rel="noopener">Open Calls &amp; Competitions <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-residencies/" target="_blank" rel="noopener">Global Art Residencies <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/international-art-biennales/" target="_blank" rel="noopener">International Art Biennales <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/gallery-directory-worldwide-global-galleries-for-artists/" target="_blank" rel="noopener">Global Gallery Directory <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/global-art-commissions-public-art-opportunities-worldwide-art-advocacy/" target="_blank" rel="noopener">Art Commissions &amp; Public Art <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/%f0%9f%a4%9d-artist-representatives-art-agents-art-advisors-directory/" target="_blank" rel="noopener">Artist Agents &amp; Advisors <span>↗</span></a>
-</div>
-</div>
-
-<div class="resource-group">
-<h3>Artist growth &amp; professional development</h3>
-<p>Build your creative practice, strengthen your professional identity and understand the art business.</p>
-<div class="resource-links">
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/art-education-creative-learning/" target="_blank" rel="noopener">Art Education &amp; Creative Learning <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/artist-growth-resources-build-your-art-career-worldwide-art-advocacy/" target="_blank" rel="noopener">Artist Growth Resources <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/artist-services/artist-branding-service/" target="_blank" rel="noopener">Artist Branding Service <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/art-business-resources-for-artists-worldwide-art-advocacy/" target="_blank" rel="noopener">Art Business Resources <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-hub/art-licensing-copyright-contracts-for-artists-worldwide-art-advocacy/" target="_blank" rel="noopener">Licensing, Copyright &amp; Contracts <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/where-to-sell-your-art-online-best-online-art-marketplaces/" target="_blank" rel="noopener">Where to Sell Your Art Online <span>↗</span></a>
-</div>
-</div>
-
-<div class="resource-group">
-<h3>Culture, organisations &amp; connection</h3>
-<p>Explore cultural heritage, art networks and ways to connect with Worldwide Art Advocacy.</p>
-<div class="resource-links">
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/cultures/" target="_blank" rel="noopener">Cultures &amp; Heritage <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/global-art-organisations/" target="_blank" rel="noopener">Global Art Organisations <span>↗</span></a>
-<a class="resource-link" href="https://worldwideartadvocacy.wordpress.com/contact/" target="_blank" rel="noopener">Contact WAA <span>↗</span></a>
 </div>
 </div>
 
@@ -1186,11 +1275,11 @@ const DEFAULT_RESOURCE_TYPES=[
 ];
 
 const COUNTRY_DATA={
-'Africa':['Algeria','Angola','Benin','Botswana','Burkina Faso','Burundi','Cabo Verde','Cameroon','Central African Republic','Chad','Comoros','Congo','Democratic Republic of the Congo','Djibouti','Egypt','Equatorial Guinea','Eritrea','Eswatini','Ethiopia','Gabon','Gambia','Ghana','Guinea','Guinea-Bissau','Ivory Coast','Kenya','Lesotho','Liberia','Libya','Madagascar','Malawi','Mali','Mauritania','Mauritius','Morocco','Mozambique','Namibia','Niger','Nigeria','Rwanda','Sao Tome and Principe','Senegal','Seychelles','Sierra Leone','Somalia','South Africa','South Sudan','Sudan','Tanzania','Togo','Tunisia','Uganda','Zambia','Zimbabwe'],
+'Africa':['Algeria','Somaliland','Western Sahara','Angola','Benin','Botswana','Burkina Faso','Burundi','Cabo Verde','Cameroon','Central African Republic','Chad','Comoros','Congo','Democratic Republic of the Congo','Djibouti','Egypt','Equatorial Guinea','Eritrea','Eswatini','Ethiopia','Gabon','Gambia','Ghana','Guinea','Guinea-Bissau','Ivory Coast','Kenya','Lesotho','Liberia','Libya','Madagascar','Malawi','Mali','Mauritania','Mauritius','Morocco','Mozambique','Namibia','Niger','Nigeria','Rwanda','Sao Tome and Principe','Senegal','Seychelles','Sierra Leone','Somalia','South Africa','South Sudan','Sudan','Tanzania','Togo','Tunisia','Uganda','Zambia','Zimbabwe'],
 'Europe':['Albania','Andorra','Armenia','Austria','Azerbaijan','Belarus','Belgium','Bosnia and Herzegovina','Bulgaria','Croatia','Cyprus','Czechia','Denmark','Estonia','Finland','France','Georgia','Germany','Greece','Hungary','Iceland','Ireland','Italy','Kazakhstan','Kosovo','Latvia','Liechtenstein','Lithuania','Luxembourg','Malta','Moldova','Monaco','Montenegro','Netherlands','North Macedonia','Norway','Poland','Portugal','Romania','Russia','San Marino','Serbia','Slovakia','Slovenia','Spain','Sweden','Switzerland','Turkey','Ukraine','United Kingdom','Vatican City'],
 'Asia':['Afghanistan','Bahrain','Bangladesh','Bhutan','Brunei','Cambodia','China','Hong Kong','India','Indonesia','Iran','Iraq','Israel','Japan','Jordan','Kuwait','Kyrgyzstan','Laos','Lebanon','Malaysia','Maldives','Mongolia','Myanmar','Nepal','North Korea','Oman','Pakistan','Palestine','Philippines','Qatar','Saudi Arabia','Singapore','South Korea','Sri Lanka','Syria','Taiwan','Tajikistan','Thailand','Timor-Leste','Turkmenistan','United Arab Emirates','Uzbekistan','Vietnam','Yemen'],
 'North America':['Antigua and Barbuda','Bahamas','Barbados','Belize','Canada','Costa Rica','Cuba','Dominica','Dominican Republic','El Salvador','Greenland','Grenada','Guatemala','Haiti','Honduras','Jamaica','Mexico','Nicaragua','Panama','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Trinidad and Tobago','United States'],
-'Latin America & Caribbean':['Argentina','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela'],
+'Latin America & Caribbean':['Argentina','Puerto Rico','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela'],
 'Oceania':['Australia','Fiji','Kiribati','Marshall Islands','Micronesia','Nauru','New Zealand','Palau','Papua New Guinea','Samoa','Solomon Islands','Tonga','Tuvalu','Vanuatu']
 };
 
@@ -1243,6 +1332,9 @@ const COUNTRY_SUBDIVISIONS={
 'Denmark':['Capital Region of Denmark','Central Denmark Region','North Denmark Region','Region of Southern Denmark','Region Zealand'],
 'Djibouti':['Ali Sabieh','Arta','Dikhil','Djibouti','Obock','Tadjourah'],
 'Dominica':['Saint Andrew','Saint David','Saint George','Saint John','Saint Joseph','Saint Luke','Saint Mark','Saint Patrick','Saint Paul','Saint Peter'],
+'Puerto Rico':['Adjuntas','Aguada','Aguadilla','Aguas Buenas','Aibonito','Añasco','Arecibo','Arroyo','Barceloneta','Barranquitas','Bayamón','Cabo Rojo','Caguas','Camuy','Canóvanas','Carolina','Cataño','Cayey','Ceiba','Ciales','Cidra','Coamo','Comerío','Corozal','Culebra','Dorado','Fajardo','Florida','Guánica','Guayama','Guayanilla','Guaynabo','Gurabo','Hatillo','Hormigueros','Humacao','Isabela','Jayuya','Juana Díaz','Juncos','Lajas','Lares','Las Marías','Las Piedras','Loíza','Luquillo','Manatí','Maricao','Maunabo','Mayagüez','Moca','Morovis','Naguabo','Naranjito','Orocovis','Patillas','Peñuelas','Ponce','Quebradillas','Rincón','Río Grande','Sabana Grande','Salinas','San Germán','San Juan','San Lorenzo','San Sebastián','Santa Isabel','Toa Alta','Toa Baja','Trujillo Alto','Utuado','Vega Alta','Vega Baja','Vieques','Villalba','Yabucoa','Yauco'],
+'Somaliland':['Awdal','Maroodi Jeex','Sahil','Sanaag','Sool','Togdheer'],
+'Western Sahara':['Aousserd','Boujdour','Es-Semara','Laâyoune','Oued Ed-Dahab'],
 'Dominican Republic':['Azua','Baoruco','Barahona','Dajabón','Distrito Nacional','Duarte','El Seibo','Elías Piña','Espaillat','Hato Mayor','Hermanas Mirabal','Independencia','La Altagracia','La Romana','La Vega','María Trinidad Sánchez','Monseñor Nouel','Monte Cristi','Monte Plata','Pedernales','Peravia','Puerto Plata','Samaná','San Cristóbal','San José de Ocoa','San Juan','San Pedro de Macorís','Sánchez Ramírez','Santiago','Santiago Rodríguez','Santo Domingo','Valverde'],
 'Ecuador':['Azuay','Bolívar','Cañar','Carchi','Chimborazo','Cotopaxi','El Oro','Esmeraldas','Galápagos','Guayas','Imbabura','Loja','Los Ríos','Manabí','Morona Santiago','Napo','Orellana','Pastaza','Pichincha','Santa Elena','Santo Domingo de los Tsáchilas','Sucumbíos','Tungurahua','Zamora Chinchipe'],
 'Egypt':['Alexandria','Aswan','Asyut','Beheira','Beni Suef','Cairo','Dakahlia','Damietta','Faiyum','Gharbia','Giza','Ismailia','Kafr El Sheikh','Luxor','Matrouh','Minya','Monufia','New Valley','North Sinai','Port Said','Qalyubia','Qena','Red Sea','Sharqia','Sohag','South Sinai','Suez'],
@@ -1435,6 +1527,15 @@ const allCountries=Object.entries(COUNTRY_DATA).flatMap(
 
 const COUNTRY_ALIASES={
 'united states of america':'United States',
+'dominican rep':'Dominican Republic',
+'dominican rep.':'Dominican Republic',
+'w sahara':'Western Sahara',
+'w. sahara':'Western Sahara',
+'western sahara':'Western Sahara',
+'puerto rico':'Puerto Rico',
+'commonwealth of puerto rico':'Puerto Rico',
+'somaliland':'Somaliland',
+'republic of somaliland':'Somaliland',
 'usa':'United States',
 'uk':'United Kingdom',
 'great britain':'United Kingdom',
@@ -1796,6 +1897,8 @@ let currentPage=1;
 let publishedIds=new Set();
 let publishedCount=0;
 let globeController=null;
+let magnifierEnabled=true;
+let microInsetController=null;
 let globeFeatures=[];
 let countryBordersMesh=null;
 let activeStateFeatures=[];
@@ -1891,8 +1994,8 @@ return fromCountry||trimmed||'Global';
 function countryFromFeature(feature){
 const props=feature?.properties||{};
 const names=[
-props.ADMIN,props.NAME,props.name,
-props.NAME_LONG,props.SOVEREIGNT,props.admin
+props.NAME,props.name,props.NAME_LONG,
+props.ADMIN,props.admin,props.SOVEREIGNT
 ].filter(Boolean);
 
 for(const rawName of names){
@@ -1967,7 +2070,7 @@ const ISO_NUM_TO_ALPHA2={
 "706":"so","710":"za","728":"ss","724":"es","144":"lk","729":"sd","740":"sr","752":"se","756":"ch","760":"sy",
 "158":"tw","762":"tj","834":"tz","764":"th","626":"tl","768":"tg","776":"to","780":"tt","788":"tn","792":"tr",
 "795":"tm","798":"tv","800":"ug","804":"ua","784":"ae","826":"gb","840":"us","858":"uy","860":"uz","548":"vu",
-"862":"ve","704":"vn","887":"ye","894":"zm","716":"zw","275":"ps","344":"hk","336":"va"
+"862":"ve","704":"vn","887":"ye","894":"zm","716":"zw","275":"ps","344":"hk","336":"va","630":"pr","732":"eh"
 };
 
 const COUNTRY_NAME_TO_ALPHA2={
@@ -2002,7 +2105,7 @@ const COUNTRY_NAME_TO_ALPHA2={
 "tanzania":"tz","thailand":"th","timor-leste":"tl","togo":"tg","tonga":"to","trinidad and tobago":"tt",
 "tunisia":"tn","turkey":"tr","turkmenistan":"tm","tuvalu":"tv","uganda":"ug","ukraine":"ua",
 "united arab emirates":"ae","united kingdom":"gb","united states":"us","uruguay":"uy","uzbekistan":"uz",
-"vanuatu":"vu","vatican city":"va","venezuela":"ve","vietnam":"vn","yemen":"ye","zambia":"zm","zimbabwe":"zw"
+"vanuatu":"vu","vatican city":"va","venezuela":"ve","vietnam":"vn","yemen":"ye","zambia":"zm","zimbabwe":"zw","puerto rico":"pr","western sahara":"eh","somaliland":"so"
 };
 
 function getAlpha2ForCountry(countryName,feature){
@@ -2167,8 +2270,9 @@ if(globeController)globeController.render();
 return;
 }
 
-if(stateBoundaryCache.has(alpha2)){
-activeStateFeatures=stateBoundaryCache.get(alpha2);
+const cacheKey=canonical==='Somaliland'?'somaliland':alpha2;
+if(stateBoundaryCache.has(cacheKey)){
+activeStateFeatures=stateBoundaryCache.get(cacheKey);
 updateStateDrawerUI();
 if(globeController)globeController.render();
 return;
@@ -2216,13 +2320,36 @@ loaded=normalizeGeoJSONWinding(rawFeatures);
 }catch(e){}
 }
 
-stateBoundaryCache.set(alpha2,loaded);
+if(canonical==='Somaliland'&&loaded.length>0){
+const slRegions=new Set(['awdal','woqooyi galbeed','maroodi jeex','togdheer','sanaag','sool','sahil']);
+const filteredSl=loaded.filter(f=>{
+const n=normalizeSearchText(stateDisplayName(f));
+const nameMatch=[...slRegions].some(r=>n.includes(r));
+const c=typeof d3!=='undefined'?d3.geoCentroid(f):null;
+const geoMatch=Array.isArray(c)&&Number.isFinite(c[0])&&Number.isFinite(c[1])&&c[1]>=8.0&&c[0]<=49.5;
+return nameMatch||geoMatch;
+}).map(f=>{
+const n=normalizeSearchText(stateDisplayName(f));
+if(n.includes('woqooyi galbeed')){
+const clone=JSON.parse(JSON.stringify(f));
+clone.properties={...clone.properties,name:'Maroodi Jeex'};
+return clone;
+}
+return f;
+});
+loaded=filteredSl;
+}
+
+stateBoundaryCache.set(cacheKey,loaded);
 stateDataLoading=false;
 
 if(normalizeCountryName(selectedCountry)===normalizeCountryName(canonical)){
 activeStateFeatures=loaded;
 updateStateDrawerUI();
 if(globeController)globeController.render();
+if(microInsetController&&$('microInsetBox')?.classList.contains('show')){
+microInsetController.refreshGeometry();
+}
 }
 }
 
@@ -2253,10 +2380,27 @@ globeController.focusCoords(lat,lng,3.8);
 }
 }
 
+const isMicroCountry=Object.keys(MICROSTATE_COORDS).some(
+m=>normalizeCountryName(m)===normalizeCountryName(canonical)
+);
+const featureArea=feature&&typeof d3!=='undefined'?d3.geoArea(feature):NaN;
+const isSmallCountry=isMicroCountry||(Number.isFinite(featureArea)&&featureArea>0&&featureArea<0.025);
+const insetBoxEl=$('microInsetBox');
+const isInsetAlreadyOpen=Boolean(insetBoxEl&&insetBoxEl.classList.contains('show'));
+
+if(magnifierEnabled&&microInsetController&&(isMicroCountry||(isSmallCountry&&isInsetAlreadyOpen))){
+microInsetController.openForCountry(canonical,feature);
+}else if(microInsetController){
+microInsetController.hide();
+}
+
 if(!skipCamera){
 loadStatesForSelectedCountry(canonical,feature);
 }else{
 globeController.render();
+if(magnifierEnabled&&microInsetController&&insetBoxEl?.classList.contains('show')){
+microInsetController.render();
+}
 }
 }
 
@@ -2807,6 +2951,7 @@ globeController.focusFeature(stObj.feature,true);
 }
 }
 updateGlobeSelection({skipCamera:true});
+if(microInsetController)microInsetController.render();
 }
 
 function selectCountry(name,options={}){
@@ -2856,6 +3001,7 @@ $('countryInfo').scrollIntoView({behavior:'smooth',block:'nearest'});
 
 function clearCountrySelection(){
 $('countryInfo').classList.remove('show');
+if(microInsetController)microInsetController.hide();
 selectedState='';
 syncCountryControls('');
 $('filterRegion').value='';
@@ -3961,7 +4107,7 @@ const dx=cx-lastSingleX;
 const dy=cy-lastSingleY;
 lastSingleX=cx;
 lastSingleY=cy;
-if(Math.abs(dx)>1.5||Math.abs(dy)>1.5)dragMoved=true;
+if(Math.abs(dx)>6||Math.abs(dy)>6)dragMoved=true;
 const rot=projection.rotate();
 const sensitivity=72/projection.scale();
 const dLng=dx*sensitivity;
@@ -4024,7 +4170,7 @@ const dx=e.clientX-lastMouseX;
 const dy=e.clientY-lastMouseY;
 lastMouseX=e.clientX;
 lastMouseY=e.clientY;
-if(Math.abs(dx)>1.5||Math.abs(dy)>1.5)dragMoved=true;
+if(Math.abs(dx)>6||Math.abs(dy)>6)dragMoved=true;
 const rot=projection.rotate();
 const sensitivity=72/projection.scale();
 const dLng=dx*sensitivity;
@@ -4181,6 +4327,19 @@ tooltip.style.opacity='0';
 scheduleRender();
 });
 
+let pointerDownPos=null;
+canvas.addEventListener('pointerdown',e=>{
+pointerDownPos={x:e.clientX,y:e.clientY};
+});
+canvas.addEventListener('pointerup',e=>{
+if(!pointerDownPos)return;
+const moved=Math.hypot(e.clientX-pointerDownPos.x,e.clientY-pointerDownPos.y);
+pointerDownPos=null;
+if(moved<=6){
+dragMoved=false;
+}
+});
+
 canvas.addEventListener('click',e=>{
 if(dragMoved||isPinching){
 dragMoved=false;
@@ -4259,6 +4418,445 @@ worldTopo=await res110.json();
 globeFeatures=topojson.feature(worldTopo,worldTopo.objects.countries).features;
 countryShadeMap=globeFeatures.map((_,idx)=>WAA_LAND_SHADES[idx%WAA_LAND_SHADES.length]);
 countryBordersMesh=topojson.mesh(worldTopo,worldTopo.objects.countries,(a,b)=>a!==b);
+
+// Micro-Country Magnified Inset Map Controller (Interactive Zoom, Pinch, Pan & State Selection)
+function createMicroInsetController(){
+const box=$('microInsetBox');
+const titleEl=$('microInsetTitle');
+const wrapEl=$('microInsetWrap');
+const mCanvas=$('microInsetCanvas');
+const hintEl=$('microInsetHint');
+if(!box||!wrapEl||!mCanvas)return null;
+
+const mCtx=mCanvas.getContext('2d',{alpha:true});
+let mW=248;
+let mH=214;
+let activeMicroName='';
+let activeMicroFeature=null;
+let insetZoom=1;
+let insetPanX=0;
+let insetPanY=0;
+let hoveredInsetState=null;
+let isInsetDragging=false;
+let isInsetMouseDown=false;
+let isInsetPinching=false;
+let insetDragMoved=false;
+let insetLastX=0;
+let insetLastY=0;
+let insetPinchStartDist=0;
+let insetPinchStartZoom=1;
+
+const mProj=d3.geoMercator();
+const mPath=d3.geoPath(mProj,mCtx);
+
+function resizeInset(){
+const dpr=Math.min(window.devicePixelRatio||1,2);
+mW=wrapEl.clientWidth||248;
+mH=wrapEl.clientHeight||214;
+mCanvas.width=mW*dpr;
+mCanvas.height=mH*dpr;
+mCtx.setTransform(dpr,0,0,dpr,0,0);
+fitProjection();
+renderInset();
+}
+
+function getTargetCollection(){
+if(activeStateFeatures&&activeStateFeatures.length>0){
+return {type:'FeatureCollection',features:activeStateFeatures};
+}
+if(activeMicroFeature){
+return {type:'FeatureCollection',features:[activeMicroFeature]};
+}
+const coords=MICROSTATE_COORDS[activeMicroName];
+if(coords){
+const [lat,lng]=coords;
+const delta=0.35;
+return {
+type:'FeatureCollection',
+features:[{
+type:'Feature',
+properties:{name:activeMicroName},
+geometry:{
+type:'Polygon',
+coordinates:[[
+[lng-delta,lat-delta],
+[lng+delta,lat-delta],
+[lng+delta,lat+delta],
+[lng-delta,lat+delta],
+[lng-delta,lat-delta]
+]]
+}
+}]
+};
+}
+return null;
+}
+
+function fitProjection(){
+const fc=getTargetCollection();
+if(!fc)return;
+const pad=18;
+mProj.scale(1).translate([0,0]);
+const b=mPath.bounds(fc);
+const dx=Math.max(1e-5,b[1][0]-b[0][0]);
+const dy=Math.max(1e-5,b[1][1]-b[0][1]);
+const baseScale=0.82/Math.max(dx/(mW-pad*2),dy/(mH-pad*2));
+const s=baseScale*insetZoom;
+const tx=(mW-s*(b[1][0]+b[0][0]))/2+insetPanX;
+const ty=(mH-s*(b[1][1]+b[0][1]))/2+insetPanY;
+mProj.scale(s).translate([tx,ty]);
+}
+
+function renderInset(){
+if(!box.classList.contains('show'))return;
+mCtx.clearRect(0,0,mW,mH);
+
+// Subtle ocean grid lines
+mCtx.strokeStyle='rgba(94, 234, 212, 0.08)';
+mCtx.lineWidth=0.6;
+for(let gx=24;gx<mW;gx+=28){
+mCtx.beginPath();mCtx.moveTo(gx,0);mCtx.lineTo(gx,mH);mCtx.stroke();
+}
+for(let gy=24;gy<mH;gy+=28){
+mCtx.beginPath();mCtx.moveTo(0,gy);mCtx.lineTo(mW,gy);mCtx.stroke();
+}
+
+// Surrounding context countries in muted slate-teal
+for(let i=0;i<globeFeatures.length;i++){
+const f=globeFeatures[i];
+if(f===activeMicroFeature)continue;
+mCtx.beginPath();
+mPath(f);
+mCtx.fillStyle='rgba(14, 58, 70, 0.45)';
+mCtx.fill();
+mCtx.strokeStyle='rgba(94, 234, 212, 0.18)';
+mCtx.lineWidth=0.6;
+mCtx.stroke();
+}
+
+// Base silhouette of the micro-country if available
+if(activeMicroFeature){
+mCtx.beginPath();
+mPath(activeMicroFeature);
+mCtx.fillStyle='#135968';
+mCtx.fill();
+mCtx.strokeStyle='#2dd4bf';
+mCtx.lineWidth=1.4;
+mCtx.stroke();
+}
+
+// Render interactive states/districts/islands inside the magnified inset map
+if(activeStateFeatures&&activeStateFeatures.length>0){
+for(let i=0;i<activeStateFeatures.length;i++){
+const st=activeStateFeatures[i];
+const isSel=isStateFeatureSelected(st);
+const isHov=hoveredInsetState===st;
+mCtx.beginPath();
+mPath(st);
+if(isSel){
+mCtx.fillStyle='rgba(215, 185, 120, 0.46)';
+}else if(isHov){
+mCtx.fillStyle='rgba(94, 234, 212, 0.30)';
+}else{
+mCtx.fillStyle=i%2===0?'rgba(20, 96, 112, 0.85)':'rgba(16, 78, 92, 0.85)';
+}
+mCtx.fill();
+mCtx.strokeStyle=isSel?'#ffe5a8':(isHov?'#5eead4':'rgba(153, 246, 228, 0.65)');
+mCtx.lineWidth=isSel?1.8:(isHov?1.35:0.85);
+mCtx.stroke();
+}
+}else if(!activeMicroFeature){
+// Draw stylized island/territory emblem when vector boundary is unavailable
+const coords=MICROSTATE_COORDS[activeMicroName];
+if(coords){
+const pt=mProj([coords[1],coords[0]]);
+if(pt){
+const rad=Math.min(mW,mH)*0.22*Math.min(2.2,Math.max(0.7,insetZoom));
+mCtx.beginPath();
+mCtx.arc(pt[0],pt[1],rad,0,2*Math.PI);
+mCtx.fillStyle='rgba(22, 101, 115, 0.78)';
+mCtx.fill();
+mCtx.strokeStyle='#2dd4bf';
+mCtx.lineWidth=1.8;
+mCtx.stroke();
+}
+}
+}
+}
+
+function setInsetZoom(nextZ){
+insetZoom=Math.max(0.6,Math.min(14,nextZ));
+fitProjection();
+renderInset();
+}
+
+// Wheel zoom on inset canvas
+mCanvas.addEventListener('wheel',e=>{
+e.preventDefault();
+e.stopPropagation();
+const factor=e.deltaY<0?1.25:0.8;
+setInsetZoom(insetZoom*factor);
+},{passive:false});
+
+// Touch pinch-to-zoom & single-finger pan on inset canvas
+mCanvas.addEventListener('touchstart',e=>{
+e.stopPropagation();
+if(e.touches.length>=2){
+isInsetPinching=true;
+isInsetDragging=false;
+insetDragMoved=true;
+insetPinchStartDist=Math.hypot(
+e.touches[0].clientX-e.touches[1].clientX,
+e.touches[0].clientY-e.touches[1].clientY
+);
+insetPinchStartZoom=insetZoom;
+}else if(e.touches.length===1){
+isInsetPinching=false;
+isInsetDragging=true;
+insetDragMoved=false;
+insetLastX=e.touches[0].clientX;
+insetLastY=e.touches[0].clientY;
+}
+},{passive:true});
+
+mCanvas.addEventListener('touchmove',e=>{
+e.preventDefault();
+e.stopPropagation();
+if(e.touches.length>=2){
+isInsetPinching=true;
+isInsetDragging=false;
+insetDragMoved=true;
+const dist=Math.hypot(
+e.touches[0].clientX-e.touches[1].clientX,
+e.touches[0].clientY-e.touches[1].clientY
+);
+if(insetPinchStartDist>0&&dist>0){
+setInsetZoom(insetPinchStartZoom*(dist/insetPinchStartDist));
+}
+return;
+}
+if(e.touches.length===1&&isInsetDragging&&!isInsetPinching){
+const cx=e.touches[0].clientX;
+const cy=e.touches[0].clientY;
+const dx=cx-insetLastX;
+const dy=cy-insetLastY;
+insetLastX=cx;
+insetLastY=cy;
+if(Math.abs(dx)>2||Math.abs(dy)>2)insetDragMoved=true;
+insetPanX+=dx;
+insetPanY+=dy;
+fitProjection();
+renderInset();
+}
+},{passive:false});
+
+mCanvas.addEventListener('touchend',e=>{
+e.stopPropagation();
+if(e.touches.length<2){
+isInsetPinching=false;
+insetPinchStartDist=0;
+}
+if(e.touches.length===1){
+isInsetDragging=true;
+insetLastX=e.touches[0].clientX;
+insetLastY=e.touches[0].clientY;
+}else if(e.touches.length===0){
+isInsetDragging=false;
+}
+},{passive:true});
+
+// Mouse drag pan on inset canvas
+mCanvas.addEventListener('mousedown',e=>{
+if(e.button!==0)return;
+e.stopPropagation();
+isInsetMouseDown=true;
+insetDragMoved=false;
+insetLastX=e.clientX;
+insetLastY=e.clientY;
+});
+
+window.addEventListener('mousemove',e=>{
+if(!isInsetMouseDown)return;
+const dx=e.clientX-insetLastX;
+const dy=e.clientY-insetLastY;
+insetLastX=e.clientX;
+insetLastY=e.clientY;
+if(Math.abs(dx)>2||Math.abs(dy)>2)insetDragMoved=true;
+insetPanX+=dx;
+insetPanY+=dy;
+fitProjection();
+renderInset();
+});
+
+window.addEventListener('mouseup',()=>{
+if(isInsetMouseDown)isInsetMouseDown=false;
+});
+
+// Hover tooltip for states inside the magnified inset map
+mCanvas.addEventListener('pointermove',e=>{
+if(isInsetMouseDown||isInsetDragging||isInsetPinching)return;
+const rect=mCanvas.getBoundingClientRect();
+const sx=e.clientX-rect.left;
+const sy=e.clientY-rect.top;
+const lonLat=mProj.invert([sx,sy]);
+let foundSt=null;
+if(lonLat&&activeStateFeatures.length>0){
+foundSt=findFeatureAtPoint(lonLat,activeStateFeatures);
+}
+if(foundSt!==hoveredInsetState){
+hoveredInsetState=foundSt;
+renderInset();
+}
+if(foundSt){
+const stName=stateDisplayName(foundSt)||'Subdivision';
+tooltip.innerHTML=`<span class="tt-country">${esc(activeMicroName)}</span><span class="tt-state">${esc(stName)}</span>`;
+tooltip.style.left=e.clientX+'px';
+tooltip.style.top=e.clientY+'px';
+tooltip.style.opacity='1';
+mCanvas.style.cursor='pointer';
+}else{
+tooltip.style.opacity='0';
+mCanvas.style.cursor='grab';
+}
+});
+
+mCanvas.addEventListener('pointerleave',()=>{
+hoveredInsetState=null;
+tooltip.style.opacity='0';
+renderInset();
+});
+
+// Click/Tap state inside the magnified inset map
+mCanvas.addEventListener('click',e=>{
+e.stopPropagation();
+if(insetDragMoved||isInsetPinching){
+insetDragMoved=false;
+return;
+}
+const rect=mCanvas.getBoundingClientRect();
+const sx=e.clientX-rect.left;
+const sy=e.clientY-rect.top;
+const lonLat=mProj.invert([sx,sy]);
+if(lonLat&&activeStateFeatures.length>0){
+const clickedSt=findFeatureAtPoint(lonLat,activeStateFeatures);
+if(clickedSt){
+const stName=stateDisplayName(clickedSt);
+if(stName){
+selectState(stName,{skipCamera:true});
+renderInset();
+return;
+}
+}
+}
+});
+
+$('microInsetZoomIn')?.addEventListener('click',e=>{
+e.stopPropagation();
+setInsetZoom(insetZoom*1.35);
+});
+$('microInsetZoomOut')?.addEventListener('click',e=>{
+e.stopPropagation();
+setInsetZoom(insetZoom*0.74);
+});
+$('microInsetReset')?.addEventListener('click',e=>{
+e.stopPropagation();
+insetZoom=1;
+insetPanX=0;
+insetPanY=0;
+fitProjection();
+renderInset();
+});
+$('microInsetClose')?.addEventListener('click',e=>{
+e.stopPropagation();
+box.classList.remove('show');
+tooltip.style.opacity='0';
+});
+
+window.addEventListener('resize',()=>{
+if(box.classList.contains('show'))resizeInset();
+});
+
+return {
+openForCountry(countryName,feature){
+if(!magnifierEnabled){
+box.classList.remove('show');
+return;
+}
+activeMicroName=countryName;
+activeMicroFeature=feature||null;
+insetZoom=1;
+insetPanX=0;
+insetPanY=0;
+hoveredInsetState=null;
+if(titleEl)titleEl.textContent=countryName;
+if(hintEl){
+hintEl.textContent=activeStateFeatures.length>0
+?`${activeStateFeatures.length} states · Pinch/scroll to zoom · Tap state`
+:'Pinch or scroll to zoom · Drag to pan';
+}
+box.classList.add('show');
+resizeInset();
+},
+refreshGeometry(){
+if(!activeMicroName||!magnifierEnabled)return;
+if(hintEl){
+hintEl.textContent=activeStateFeatures.length>0
+?`${activeStateFeatures.length} states · Pinch/scroll to zoom · Tap state`
+:'Use the States & Provinces list to filter subdivisions';
+}
+fitProjection();
+renderInset();
+},
+render(){
+renderInset();
+},
+hide(){
+box.classList.remove('show');
+isInsetMouseDown=false;
+isInsetDragging=false;
+isInsetPinching=false;
+hoveredInsetState=null;
+tooltip.style.opacity='0';
+}
+};
+}
+
+microInsetController=createMicroInsetController();
+
+const magnifierBtn=$('globeToggleMagnifier');
+magnifierBtn?.addEventListener('click',()=>{
+const canonical=resolveCanonicalCountry(selectedCountry);
+const insetBoxEl=$('microInsetBox');
+const isInsetOpen=Boolean(insetBoxEl&&insetBoxEl.classList.contains('show'));
+
+if(canonical&&canonical!=='Global'&&!isInsetOpen){
+magnifierEnabled=true;
+magnifierBtn.classList.add('active');
+const feat=globeFeatures.find(f=>{
+const match=countryFromFeature(f);
+return match&&normalizeCountryName(match.name)===normalizeCountryName(canonical);
+});
+microInsetController?.openForCountry(canonical,feat);
+notify(`Magnified map opened for ${canonical}.`);
+return;
+}
+
+magnifierEnabled=!magnifierEnabled;
+magnifierBtn.classList.toggle('active',magnifierEnabled);
+if(!magnifierEnabled){
+microInsetController?.hide();
+notify('Magnified map disabled.');
+}else{
+notify('Magnified map enabled.');
+if(canonical&&canonical!=='Global'){
+const feat=globeFeatures.find(f=>{
+const match=countryFromFeature(f);
+return match&&normalizeCountryName(match.name)===normalizeCountryName(canonical);
+});
+microInsetController?.openForCountry(canonical,feat);
+}
+}
+});
 
 globeController={
 render:scheduleRender,
