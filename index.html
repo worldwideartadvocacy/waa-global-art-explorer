@@ -157,13 +157,17 @@ background:rgba(255,255,255,0.2);
 .globe-ctrl-btn:hover{background:#124b56;border-color:#5eead4}
 .globe-ctrl-btn.active{background:#0f3e47;border-color:#2dd4bf;color:#5eead4}
 
-/* Micro-Country Magnified Inset Map Pop-up (Top-Right Corner of Globe) */
+/* Micro-Country Magnified Inset Map Pop-up (Movable & Scalable Window) */
 .micro-inset-box{
 position:absolute;
 top:50px;
 right:14px;
-width:248px;
-height:248px;
+width:256px;
+height:256px;
+min-width:176px;
+min-height:176px;
+max-width:calc(100% - 20px);
+max-height:calc(100% - 20px);
 z-index:6;
 background:rgba(3, 18, 25, 0.94);
 backdrop-filter:blur(12px);
@@ -175,15 +179,21 @@ display:none;
 flex-direction:column;
 overflow:hidden;
 pointer-events:auto;
+user-select:none;
+-webkit-user-select:none;
 }
 .micro-inset-box.show{display:flex}
+.micro-inset-box.is-moving,.micro-inset-box.is-resizing{
+border-color:#ffe5a8;
+box-shadow:0 18px 44px rgba(0,0,0,0.85),0 0 26px rgba(215,185,120,0.34);
+}
 .micro-inset-header{
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:6px;
-padding:7px 10px;
-background:rgba(10, 42, 50, 0.92);
+padding:7px 9px;
+background:rgba(10, 42, 50, 0.95);
 border-bottom:1px solid rgba(94, 234, 212, 0.28);
 font-size:10.5px;
 font-weight:800;
@@ -191,6 +201,22 @@ letter-spacing:.5px;
 color:#ffe5a8;
 text-transform:uppercase;
 flex-shrink:0;
+cursor:move;
+touch-action:none;
+}
+.micro-inset-title-wrap{
+display:flex;
+align-items:center;
+gap:5px;
+min-width:0;
+flex:1;
+}
+.micro-inset-grip{
+color:#5eead4;
+font-size:11px;
+opacity:.78;
+flex-shrink:0;
+letter-spacing:-1px;
 }
 .micro-inset-title{
 overflow:hidden;
@@ -200,7 +226,7 @@ white-space:nowrap;
 .micro-inset-actions{
 display:flex;
 align-items:center;
-gap:4px;
+gap:3px;
 flex-shrink:0;
 }
 .micro-inset-btn{
@@ -208,9 +234,9 @@ background:rgba(255,255,255,0.08);
 border:1px solid rgba(94, 234, 212, 0.35);
 color:#99f6e4;
 border-radius:6px;
-width:22px;
-height:22px;
-font-size:12px;
+width:21px;
+height:21px;
+font-size:11.5px;
 font-weight:700;
 line-height:1;
 display:inline-flex;
@@ -244,7 +270,7 @@ touch-action:none;
 .micro-inset-hint{
 position:absolute;
 left:6px;
-right:6px;
+right:22px;
 bottom:5px;
 text-align:center;
 font-size:9px;
@@ -253,11 +279,44 @@ background:rgba(3, 16, 24, 0.78);
 padding:2px 6px;
 border-radius:6px;
 pointer-events:none;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+.micro-inset-resizer{
+position:absolute;
+right:0;
+bottom:0;
+width:20px;
+height:20px;
+cursor:nwse-resize;
+touch-action:none;
+z-index:4;
+display:flex;
+align-items:flex-end;
+justify-content:flex-end;
+padding:4px;
+}
+.micro-inset-resizer::after{
+content:"";
+width:9px;
+height:9px;
+border-right:2px solid #5eead4;
+border-bottom:2px solid #5eead4;
+border-bottom-right-radius:3px;
+opacity:.85;
+transition:.15s;
+}
+.micro-inset-resizer:hover::after{
+border-color:#ffe5a8;
+opacity:1;
 }
 @media(max-width:560px){
 .micro-inset-box{
 width:196px;
 height:196px;
+min-width:154px;
+min-height:154px;
 top:44px;
 right:10px;
 }
@@ -948,20 +1007,25 @@ header{padding:17px 0}
   </div>
 </div>
 
-<!-- Micro-Country Magnified Inset Map (Top-Right Corner) -->
+<!-- Micro-Country Magnified Inset Map (Movable & Scalable Window) -->
 <div class="micro-inset-box" id="microInsetBox" aria-label="Magnified micro-country map">
-  <div class="micro-inset-header">
-    <span class="micro-inset-title" id="microInsetTitle">Magnified Map</span>
+  <div class="micro-inset-header" id="microInsetHeader" title="Drag header to move magnified map">
+    <div class="micro-inset-title-wrap">
+      <span class="micro-inset-grip" aria-hidden="true">&#8942;&#8942;</span>
+      <span class="micro-inset-title" id="microInsetTitle">Magnified Map</span>
+    </div>
     <div class="micro-inset-actions">
-      <button type="button" class="micro-inset-btn" id="microInsetZoomIn" title="Zoom in inset map" aria-label="Zoom in inset map">+</button>
-      <button type="button" class="micro-inset-btn" id="microInsetZoomOut" title="Zoom out inset map" aria-label="Zoom out inset map">&minus;</button>
-      <button type="button" class="micro-inset-btn" id="microInsetReset" title="Reset inset zoom" aria-label="Reset inset zoom">&#8634;</button>
+      <button type="button" class="micro-inset-btn" id="microInsetZoomIn" title="Zoom in map" aria-label="Zoom in map">+</button>
+      <button type="button" class="micro-inset-btn" id="microInsetZoomOut" title="Zoom out map" aria-label="Zoom out map">&minus;</button>
+      <button type="button" class="micro-inset-btn" id="microInsetScaleSize" title="Resize magnified map window" aria-label="Resize magnified map window">&#8596;</button>
+      <button type="button" class="micro-inset-btn" id="microInsetReset" title="Reset zoom, size &amp; position" aria-label="Reset zoom, size and position">&#8634;</button>
       <button type="button" class="micro-inset-btn" id="microInsetClose" title="Hide magnified map" aria-label="Hide magnified map">&times;</button>
     </div>
   </div>
   <div class="micro-inset-canvas-wrap" id="microInsetWrap">
     <canvas id="microInsetCanvas"></canvas>
-    <div class="micro-inset-hint" id="microInsetHint">Pinch or scroll to zoom · Tap state</div>
+    <div class="micro-inset-hint" id="microInsetHint">Drag header to move · Corner to resize</div>
+    <div class="micro-inset-resizer" id="microInsetResizer" title="Drag corner to scale window" aria-label="Resize magnified map"></div>
   </div>
 </div>
 
@@ -6955,18 +7019,20 @@ glRenderer.render(glScene,glCamera);
 countryShadeMap=globeFeatures.map((_,idx)=>WAA_LAND_SHADES[idx%WAA_LAND_SHADES.length]);
 countryBordersMesh=topojson.mesh(worldTopo,worldTopo.objects.countries,(a,b)=>a!==b);
 
-// Micro-Country Magnified Inset Map Controller (Interactive Zoom, Pinch, Pan & State Selection)
+// Micro-Country Magnified Inset Map Controller (Interactive Zoom, Pinch, Pan, Move & Scale)
 function createMicroInsetController(){
 const box=$('microInsetBox');
+const headerEl=$('microInsetHeader');
 const titleEl=$('microInsetTitle');
 const wrapEl=$('microInsetWrap');
 const mCanvas=$('microInsetCanvas');
 const hintEl=$('microInsetHint');
+const resizerEl=$('microInsetResizer');
 if(!box||!wrapEl||!mCanvas)return null;
 
 const mCtx=mCanvas.getContext('2d',{alpha:true});
-let mW=248;
-let mH=214;
+let mW=256;
+let mH=220;
 let activeMicroName='';
 let activeMicroFeature=null;
 let insetZoom=1;
@@ -6981,6 +7047,69 @@ let insetLastX=0;
 let insetLastY=0;
 let insetPinchStartDist=0;
 let insetPinchStartZoom=1;
+
+// Movable & scalable window state
+let hasCustomPos=false;
+let hasCustomSize=false;
+let sizePresetIdx=0;
+let isBoxMoving=false;
+let moveStartX=0;
+let moveStartY=0;
+let moveOrigLeft=0;
+let moveOrigTop=0;
+let isBoxResizing=false;
+let resizeStartX=0;
+let resizeStartY=0;
+let resizeOrigW=0;
+let resizeOrigH=0;
+
+function getStageRect(){
+const stageEl=$('globeStage')||box.parentElement;
+return stageEl?stageEl.getBoundingClientRect():{width:640,height:468};
+}
+
+function clampBoxWithinStage(){
+if(!box.classList.contains('show'))return;
+const stageRect=getStageRect();
+const pad=8;
+const maxW=Math.max(160,stageRect.width-pad*2);
+const maxH=Math.max(160,stageRect.height-pad*2);
+
+if(hasCustomSize){
+const curW=box.offsetWidth||256;
+const curH=box.offsetHeight||256;
+const clampedW=Math.min(maxW,Math.max(154,curW));
+const clampedH=Math.min(maxH,Math.max(154,curH));
+box.style.width=clampedW+'px';
+box.style.height=clampedH+'px';
+}
+
+if(hasCustomPos){
+const curW=box.offsetWidth||256;
+const curH=box.offsetHeight||256;
+const curLeft=parseFloat(box.style.left)||0;
+const curTop=parseFloat(box.style.top)||0;
+const maxLeft=Math.max(pad,stageRect.width-curW-pad);
+const maxTop=Math.max(pad,stageRect.height-curH-pad);
+box.style.left=Math.min(maxLeft,Math.max(pad,curLeft))+'px';
+box.style.top=Math.min(maxTop,Math.max(pad,curTop))+'px';
+box.style.right='auto';
+box.style.bottom='auto';
+}
+}
+
+function applyWindowScalePreset(presetRatio){
+const stageRect=getStageRect();
+const pad=10;
+const minDim=window.innerWidth<=560?164:200;
+const maxDim=Math.max(minDim,Math.min(stageRect.width-pad*2,stageRect.height-pad*2));
+const targetSize=Math.round(minDim+(maxDim-minDim)*presetRatio);
+hasCustomSize=true;
+box.style.width=targetSize+'px';
+box.style.height=targetSize+'px';
+clampBoxWithinStage();
+resizeInset();
+}
 
 const mProj=d3.geoMercator();
 const mPath=d3.geoPath(mProj,mCtx);
@@ -7289,6 +7418,131 @@ return;
 }
 });
 
+// Drag header to reposition magnified map anywhere over the globe stage
+if(headerEl){
+const startMove=(clientX,clientY)=>{
+const stageEl=$('globeStage')||box.parentElement;
+if(!stageEl)return;
+const stageRect=stageEl.getBoundingClientRect();
+const boxRect=box.getBoundingClientRect();
+moveStartX=clientX;
+moveStartY=clientY;
+moveOrigLeft=boxRect.left-stageRect.left;
+moveOrigTop=boxRect.top-stageRect.top;
+hasCustomPos=true;
+box.style.left=moveOrigLeft+'px';
+box.style.top=moveOrigTop+'px';
+box.style.right='auto';
+box.style.bottom='auto';
+isBoxMoving=true;
+box.classList.add('is-moving');
+};
+
+headerEl.addEventListener('mousedown',e=>{
+if(e.button!==0||e.target.closest('button'))return;
+e.preventDefault();
+e.stopPropagation();
+startMove(e.clientX,e.clientY);
+});
+
+headerEl.addEventListener('touchstart',e=>{
+if(e.target.closest('button')||e.touches.length!==1)return;
+e.stopPropagation();
+startMove(e.touches[0].clientX,e.touches[0].clientY);
+},{passive:true});
+}
+
+// Drag bottom-right corner handle to scale/resize magnified map window smoothly
+if(resizerEl){
+const startResize=(clientX,clientY)=>{
+const stageEl=$('globeStage')||box.parentElement;
+if(!stageEl)return;
+const stageRect=stageEl.getBoundingClientRect();
+const boxRect=box.getBoundingClientRect();
+if(!hasCustomPos){
+hasCustomPos=true;
+box.style.left=(boxRect.left-stageRect.left)+'px';
+box.style.top=(boxRect.top-stageRect.top)+'px';
+box.style.right='auto';
+box.style.bottom='auto';
+}
+hasCustomSize=true;
+resizeStartX=clientX;
+resizeStartY=clientY;
+resizeOrigW=boxRect.width;
+resizeOrigH=boxRect.height;
+isBoxResizing=true;
+box.classList.add('is-resizing');
+};
+
+resizerEl.addEventListener('mousedown',e=>{
+if(e.button!==0)return;
+e.preventDefault();
+e.stopPropagation();
+startResize(e.clientX,e.clientY);
+});
+
+resizerEl.addEventListener('touchstart',e=>{
+if(e.touches.length!==1)return;
+e.stopPropagation();
+startResize(e.touches[0].clientX,e.touches[0].clientY);
+},{passive:true});
+}
+
+const handleWindowPointerMove=(clientX,clientY)=>{
+if(isBoxMoving){
+const stageRect=getStageRect();
+const pad=8;
+const curW=box.offsetWidth||256;
+const curH=box.offsetHeight||256;
+const maxLeft=Math.max(pad,stageRect.width-curW-pad);
+const maxTop=Math.max(pad,stageRect.height-curH-pad);
+const nextLeft=Math.min(maxLeft,Math.max(pad,moveOrigLeft+(clientX-moveStartX)));
+const nextTop=Math.min(maxTop,Math.max(pad,moveOrigTop+(clientY-moveStartY)));
+box.style.left=nextLeft+'px';
+box.style.top=nextTop+'px';
+}else if(isBoxResizing){
+const stageRect=getStageRect();
+const pad=8;
+const curLeft=parseFloat(box.style.left)||0;
+const curTop=parseFloat(box.style.top)||0;
+const minDim=window.innerWidth<=560?154:176;
+const maxW=Math.max(minDim,stageRect.width-curLeft-pad);
+const maxH=Math.max(minDim,stageRect.height-curTop-pad);
+const nextW=Math.min(maxW,Math.max(minDim,resizeOrigW+(clientX-resizeStartX)));
+const nextH=Math.min(maxH,Math.max(minDim,resizeOrigH+(clientY-resizeStartY)));
+box.style.width=nextW+'px';
+box.style.height=nextH+'px';
+resizeInset();
+}
+};
+
+const endWindowPointerAction=()=>{
+if(isBoxMoving){
+isBoxMoving=false;
+box.classList.remove('is-moving');
+}
+if(isBoxResizing){
+isBoxResizing=false;
+box.classList.remove('is-resizing');
+resizeInset();
+}
+};
+
+window.addEventListener('mousemove',e=>{
+if(isBoxMoving||isBoxResizing){
+handleWindowPointerMove(e.clientX,e.clientY);
+}
+});
+window.addEventListener('touchmove',e=>{
+if((isBoxMoving||isBoxResizing)&&e.touches.length===1){
+e.preventDefault();
+handleWindowPointerMove(e.touches[0].clientX,e.touches[0].clientY);
+}
+},{passive:false});
+window.addEventListener('mouseup',endWindowPointerAction);
+window.addEventListener('touchend',endWindowPointerAction);
+
 $('microInsetZoomIn')?.addEventListener('click',e=>{
 e.stopPropagation();
 setInsetZoom(insetZoom*1.35);
@@ -7297,13 +7551,27 @@ $('microInsetZoomOut')?.addEventListener('click',e=>{
 e.stopPropagation();
 setInsetZoom(insetZoom*0.74);
 });
+$('microInsetScaleSize')?.addEventListener('click',e=>{
+e.stopPropagation();
+const ratios=[0.35,0.72,1.0,0.0];
+sizePresetIdx=(sizePresetIdx+1)%ratios.length;
+applyWindowScalePreset(ratios[sizePresetIdx]);
+});
 $('microInsetReset')?.addEventListener('click',e=>{
 e.stopPropagation();
 insetZoom=1;
 insetPanX=0;
 insetPanY=0;
-fitProjection();
-renderInset();
+hasCustomPos=false;
+hasCustomSize=false;
+sizePresetIdx=0;
+box.style.left='';
+box.style.top='';
+box.style.right='';
+box.style.bottom='';
+box.style.width='';
+box.style.height='';
+resizeInset();
 });
 $('microInsetClose')?.addEventListener('click',e=>{
 e.stopPropagation();
@@ -7312,7 +7580,10 @@ tooltip.style.opacity='0';
 });
 
 window.addEventListener('resize',()=>{
-if(box.classList.contains('show'))resizeInset();
+if(box.classList.contains('show')){
+clampBoxWithinStage();
+resizeInset();
+}
 });
 
 return {
@@ -7335,18 +7606,19 @@ hoveredInsetState=null;
 if(titleEl)titleEl.textContent=countryName;
 if(hintEl){
 hintEl.textContent=activeStateFeatures.length>0
-?`${activeStateFeatures.length} states · Pinch/scroll to zoom · Tap state`
-:'Pinch or scroll to zoom · Drag to pan';
+?`${activeStateFeatures.length} states · Tap state · Drag bar to move`
+:'Drag bar to move · Corner to scale · Scroll to zoom';
 }
 box.classList.add('show');
+clampBoxWithinStage();
 resizeInset();
 },
 refreshGeometry(){
 if(!activeMicroName||!magnifierEnabled)return;
 if(hintEl){
 hintEl.textContent=activeStateFeatures.length>0
-?`${activeStateFeatures.length} states · Pinch/scroll to zoom · Tap state`
-:'Use the States & Provinces list to filter subdivisions';
+?`${activeStateFeatures.length} states · Tap state · Drag bar to move`
+:'Drag bar to move · Corner to scale · Scroll to zoom';
 }
 fitProjection();
 renderInset();
