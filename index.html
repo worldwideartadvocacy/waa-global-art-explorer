@@ -6334,8 +6334,8 @@ ctx.fill();
 }
 
 if(countryBordersMesh){
-ctx.strokeStyle='rgba(232, 248, 255, 0.28)';
-ctx.lineWidth=0.7;
+ctx.strokeStyle='rgba(220, 246, 250, 0.58)';
+ctx.lineWidth=1.05;
 ctx.beginPath();
 pathGenerator(countryBordersMesh);
 ctx.stroke();
@@ -6349,24 +6349,24 @@ const isStHov=hoveredState===st;
 ctx.beginPath();
 pathGenerator(st);
 if(isStSel){
-ctx.fillStyle='rgba(215, 185, 120, 0.34)';
+ctx.fillStyle='rgba(255, 210, 120, 0.46)';
 ctx.fill();
 }else if(isStHov){
-ctx.fillStyle='rgba(94, 234, 212, 0.22)';
+ctx.fillStyle='rgba(94, 234, 212, 0.34)';
 ctx.fill();
 }
 ctx.strokeStyle=isStSel
 ?'#ffe5a8'
 :(isStHov?'#5eead4':'rgba(220, 252, 250, 0.48)');
-ctx.lineWidth=isStSel?1.6:(isStHov?1.2:0.7);
+ctx.lineWidth=isStSel?2.35:(isStHov?1.8:1.15);
 ctx.stroke();
 }
 }
 
 const selectedFeature=selectedCountry?globeFeatures.find(isCountryFeatureSelected):null;
 if(selectedFeature){
-ctx.strokeStyle='#ffe5a8';
-ctx.lineWidth=1.75;
+ctx.strokeStyle='#fff0bd';
+ctx.lineWidth=2.35;
 ctx.beginPath();
 pathGenerator(selectedFeature);
 ctx.stroke();
@@ -7065,8 +7065,8 @@ mCtx.beginPath();
 mPath(f);
 mCtx.fillStyle='rgba(14, 58, 70, 0.45)';
 mCtx.fill();
-mCtx.strokeStyle='rgba(94, 234, 212, 0.18)';
-mCtx.lineWidth=0.6;
+mCtx.strokeStyle='rgba(128, 220, 218, 0.34)';
+mCtx.lineWidth=0.9;
 mCtx.stroke();
 }
 
@@ -7097,8 +7097,8 @@ mCtx.fillStyle='rgba(94, 234, 212, 0.30)';
 mCtx.fillStyle=i%2===0?'rgba(20, 96, 112, 0.85)':'rgba(16, 78, 92, 0.85)';
 }
 mCtx.fill();
-mCtx.strokeStyle=isSel?'#ffe5a8':(isHov?'#5eead4':'rgba(153, 246, 228, 0.65)');
-mCtx.lineWidth=isSel?1.8:(isHov?1.35:0.85);
+mCtx.strokeStyle=isSel?'#fff0bd':(isHov?'#5eead4':'rgba(190, 255, 246, 0.92)');
+mCtx.lineWidth=isSel?2.5:(isHov?2.0:1.25);
 mCtx.stroke();
 }
 }else if(!activeMicroFeature){
@@ -7225,7 +7225,9 @@ renderInset();
 });
 
 window.addEventListener('mouseup',()=>{
-if(isInsetMouseDown)isInsetMouseDown=false;
+if(isInsetMouseDown){
+isInsetMouseDown=false;
+}
 });
 
 // Hover tooltip for states inside the magnified inset map
@@ -7264,6 +7266,7 @@ renderInset();
 
 // Click/Tap state inside the magnified inset map
 mCanvas.addEventListener('click',e=>{
+e.preventDefault();
 e.stopPropagation();
 if(insetDragMoved||isInsetPinching){
 insetDragMoved=false;
@@ -7318,11 +7321,16 @@ if(!magnifierEnabled){
 box.classList.remove('show');
 return;
 }
+const sameCountry=normalizeCountryName(activeMicroName)===normalizeCountryName(countryName);
 activeMicroName=countryName;
 activeMicroFeature=feature||null;
+// Keep the user's inset camera when the same country is refreshed or a state is selected.
+// Reset only when opening a different country for the first time.
+if(!sameCountry){
 insetZoom=1;
 insetPanX=0;
 insetPanY=0;
+}
 hoveredInsetState=null;
 if(titleEl)titleEl.textContent=countryName;
 if(hintEl){
